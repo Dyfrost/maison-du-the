@@ -8,6 +8,7 @@
 <script src="./support.js"></script>
 <script src="./teapets.js"></script>
 <script src="./savoir.js"></script>
+<script src="./prononciation.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -1239,6 +1240,11 @@ window.mdtCsvX = (function () {
             <p style="margin: 0; font-size: 14.5px; line-height: 1.5;">Un maître du jeu sert un thé à l’aveugle, les autres proposent leur réponse. Les points sont comptés automatiquement.</p>
             <button class="btn btn-primary" onClick="{{ gmGuess }}" style="align-self: flex-start; white-space: nowrap;">🎯 Lancer ou rejoindre une partie</button>
           </div>
+          <div style="background: var(--color-surface); border-radius: 28px; padding: 22px; display: flex; flex-direction: column; gap: 12px;">
+            <div style="display: flex; gap: 12px; align-items: center;"><span style="font-size: 40px;" aria-hidden="true">🌍</span><div style="display: flex; flex-direction: column; gap: 2px;"><h2 style="font-size: 24px; margin: 0;">Théogesseur</h2><span style="font-size: 13.5px; opacity: .7;">Seul · 5 thés par jour, les mêmes pour tous</span></div></div>
+            <p style="margin: 0; font-size: 14.5px; line-height: 1.5;">Clique sur la carte là où tu penses que le thé est produit. Plus tu es près, plus tu marques : jusqu’à 100 points par thé, qui comptent pour la ligue.</p>
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;"><button class="btn btn-primary" onClick="{{ gmGeo }}" style="white-space: nowrap;">🌍 Jouer</button><span style="font-size: 13px; opacity: .75;">{{ gmGeoSt }}</span></div>
+          </div>
           <div style="background: var(--color-surface); border-radius: 28px; padding: 22px; display: flex; flex-direction: column; gap: 10px; opacity: .65;">
             <div style="display: flex; gap: 12px; align-items: center;"><span style="font-size: 40px;" aria-hidden="true">🙈</span><div style="display: flex; flex-direction: column; gap: 2px;"><h2 style="font-size: 24px; margin: 0;">Bientôt</h2><span style="font-size: 13.5px;">À l’aveugle · en salon</span></div></div>
             <p style="margin: 0; font-size: 14.5px; line-height: 1.5;">La dégustation à l’aveugle 🙈, la dégustation en salon 🏮 et d’autres jeux arriveront ici.</p>
@@ -1277,6 +1283,32 @@ window.mdtCsvX = (function () {
           </div></div>
           <div style="display: flex; gap: 14px; flex-wrap: wrap;"><sc-for list="{{ td.tdlLegend }}" as="lg2" hint-placeholder-count="3"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; opacity: .8;"><span style="width: 14px; height: 14px; border-radius: 4px; background: {{ lg2.bg }};"></span>{{ lg2.txt }}</span></sc-for><span style="font-size: 12.5px; opacity: .8;">↑ ↓ : le thé mystère a plus / moins</span></div>
         </sc-if>
+      </section>
+    </sc-if>
+    <sc-if value="{{ isGeo }}" hint-placeholder-val="{{ false }}">
+      <section style="display: flex; flex-direction: column; gap: 16px;">
+        <div style="display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap;"><div style="display: flex; flex-direction: column; gap: 4px; margin-right: auto;"><h1 style="font-size: 44px; margin: 0;">🌍 Théogesseur</h1><p style="margin: 0; font-size: 15px; opacity: .75;">Cinq thés par jour : clique sur la carte là où tu penses qu’ils poussent. Fais glisser pour te déplacer, molette ou pincement pour zoomer.</p></div><span style="font-size: 13.5px; opacity: .7;">{{ geo.geoStats }}</span></div>
+        <sc-if value="{{ geo.geoEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; background: var(--color-surface); border-radius: 18px; padding: 14px 18px;">L’encyclopédie n’a pas encore de thés placés sur la carte.</p></sc-if>
+        <sc-if value="{{ geo.geoPlaying }}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap; background: var(--color-surface); border-radius: 24px; padding: 14px 18px;">
+            <span style="display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 220px;"><span style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .6;">{{ geo.geoStep }} · {{ geo.geoTot }}</span><b style="font-family: var(--font-heading); font-weight: 400; font-size: 28px;">{{ geo.geoName }}</b><span style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 14px;"><span style="display: inline-flex; align-items: center; gap: 6px;"><i style="width: 11px; height: 11px; border-radius: 50%; background: {{ geo.geoFamC }}; border: 1px solid var(--color-divider); display: inline-block;"></i>{{ geo.geoFam }}</span><span style="opacity: .7;">· {{ geo.geoGout }}</span></span></span>
+            <sc-if value="{{ geo.geoPinNo }}" hint-placeholder-val="{{ true }}"><span style="font-size: 14px; opacity: .75;">👆 Clique sur la carte pour placer ta réponse</span></sc-if>
+            <sc-if value="{{ geo.geoPinOk }}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary" onClick="{{ geo.geoValidate }}" style="white-space: nowrap;">📍 Valider ici</button></sc-if>
+            <sc-if value="{{ geo.geoReveal }}" hint-placeholder-val="{{ false }}"><span style="display: flex; flex-direction: column; gap: 2px;"><b style="font-size: 16px;">{{ geo.geoLastTxt }} <span style="color: var(--color-accent-2-800);">{{ geo.geoLastPts }}</span></b><span style="font-size: 13.5px; opacity: .75;">Origine : {{ geo.geoOrigin }}</span></span><button class="btn btn-primary" onClick="{{ geo.geoNext }}" style="white-space: nowrap;">{{ geo.geoNextTxt }}</button></sc-if>
+          </div>
+          <div style="position: relative; border-radius: 28px; overflow: hidden; background: var(--color-surface); box-shadow: var(--shadow-sm);">
+            <div id="geo-map" style="width: 100%; min-height: 200px;"></div>
+            <div style="position: absolute; right: 12px; top: 12px; display: flex; flex-direction: column; gap: 6px;"><button class="btn btn-secondary" onClick="{{ geo.geoZoomAsia }}" title="Recentrer sur l’Asie" style="padding: 8px 12px; background: var(--color-bg);">⟲</button><button class="btn btn-secondary" onClick="{{ geo.geoZoomWorld }}" title="Monde entier" style="padding: 8px 12px; background: var(--color-bg);">🌍</button></div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ geo.geoDone }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap; background: var(--color-surface); border-radius: 24px; padding: 16px 20px; box-shadow: inset 0 0 0 2px var(--color-accent);">
+            <span style="font-size: 34px;" aria-hidden="true">🌍</span>
+            <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 200px;"><b style="font-size: 20px;">{{ geo.geoFinal }} points</b><span style="font-size: 14px; opacity: .8;">{{ geo.geoLeague }}</span><span style="font-size: 13px; opacity: .7;">⏰ {{ geo.geoNext2 }}</span></span>
+            <span style="display: flex; gap: 8px; flex-wrap: wrap;"><sc-if value="{{ geo.geoLgOk }}" hint-placeholder-val="{{ false }}"><button class="btn btn-secondary" onClick="{{ geo.geoLg }}" style="white-space: nowrap; background: var(--color-bg);">🏆 Ligue</button></sc-if><button class="btn btn-primary" onClick="{{ geo.geoShare }}" style="white-space: nowrap;">📤 Partager</button></span>
+          </div>
+        </sc-if>
+        <div style="display: flex; flex-direction: column; gap: 6px;"><sc-for list="{{ geo.geoRows }}" as="gr" hint-placeholder-count="5"><div style="display: grid; grid-template-columns: 28px minmax(0, 1.4fr) minmax(0, 1.6fr) 90px 70px; gap: 10px; align-items: center; background: var(--color-surface); border-radius: 14px; padding: 9px 14px; font-size: 14px;"><b style="opacity: .6;">{{ gr.n }}</b><b>{{ gr.name }}</b><span style="opacity: .75;">{{ gr.origin }}</span><span style="text-align: right;">{{ gr.km }}</span><b style="text-align: right;">{{ gr.pts }}</b></div></sc-for></div>
       </section>
     </sc-if>
     <sc-if value="{{ isGuess }}" hint-placeholder-val="{{ false }}">
@@ -1901,11 +1933,31 @@ window.mdtCsvX = (function () {
             <sc-for list="{{ svGlo }}" as="g" hint-placeholder-count="6">
               <div style="background: color-mix(in srgb, var(--color-bg) 55%, var(--color-surface)); border: 1px solid color-mix(in srgb, var(--color-accent-700) 18%, transparent); border-radius: 24px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px;">
                 <div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;"><b style="font-family: var(--font-heading); font-weight: 400; font-size: 20px;">{{ g.t }}</b><sc-if value="{{ g.hasO }}" hint-placeholder-val="{{ true }}"><span style="font-size: 14px; opacity: .6;">{{ g.o }}</span></sc-if><span style="margin-left: auto; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .55;">{{ g.cat }}</span></div>
+                <sc-if value="{{ g.hasP }}" hint-placeholder-val="{{ false }}"><span title="Prononciation approchée (voir le guide de prononciation)" style="align-self: flex-start; font-size: 13.5px; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--color-accent-2-400) 22%, transparent); margin-top: -2px;">🗣️ <i>{{ g.p }}</i></span></sc-if>
                 <p style="margin: 0; font-size: 14.5px; line-height: 1.55;">{{ g.d }}</p>
                 <sc-if value="{{ g.hasFams }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 6px; flex-wrap: wrap;"><sc-for list="{{ g.fams }}" as="fm" hint-placeholder-count="1"><button class="tag tag-accent-2" onClick="{{ fm.go }}" style="border: none; cursor: pointer; font-family: var(--font-body);">{{ fm.name }} →</button></sc-for></div></sc-if>
               </div>
             </sc-for>
           </div>
+        </sc-if>
+
+        <sc-if value="{{ svPronOn }}" hint-placeholder-val="{{ false }}">
+          <p style="margin: 0; font-size: 15px; opacity: .8; max-width: 860px;">Les noms de thé chinois s’écrivent en <b>pinyin</b>, les japonais en <b>rōmaji</b>. Dans l’encyclopédie, chaque terme porte une lecture approchée 🗣️ en syllabes. {{ svPLangTxt }}</p>
+          <section style="background: var(--color-surface); border-radius: 28px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px;">
+            <h2 style="font-size: 26px; margin: 0;">🇨🇳 Les quatre tons du chinois</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px;"><sc-for list="{{ svPTones }}" as="tn" hint-placeholder-count="5"><div style="background: var(--color-bg); border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; border-top: 4px solid {{ tn.c }};"><span style="display: flex; align-items: baseline; gap: 10px;"><b style="font-family: var(--font-heading); font-weight: 400; font-size: 34px; color: {{ tn.c }};">{{ tn.m }}</b><b style="font-size: 15px;">{{ tn.n }}</b></span><span style="font-size: 14px; line-height: 1.45;">{{ tn.d }}</span><span style="font-size: 13px; opacity: .75;">ex. <b>{{ tn.ex }}</b> · 🗣️ <i>{{ tn.say }}</i></span></div></sc-for></div>
+            <h3 style="font-size: 18px; margin: 4px 0 0;">Les règles à connaître</h3>
+            <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; line-height: 1.5;"><sc-for list="{{ svPRules }}" as="ru" hint-placeholder-count="3"><li>{{ ru }}</li></sc-for></ul>
+          </section>
+          <section style="background: var(--color-surface); border-radius: 28px; padding: 22px 24px; display: flex; flex-direction: column; gap: 12px;">
+            <h2 style="font-size: 26px; margin: 0;">🔤 Les lettres trompeuses du pinyin</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px;"><sc-for list="{{ svPZh }}" as="lt" hint-placeholder-count="6"><div style="display: flex; gap: 12px; align-items: center; background: var(--color-bg); border-radius: 16px; padding: 10px 14px;"><b style="font-family: var(--font-heading); font-weight: 400; font-size: 22px; min-width: 58px;">{{ lt.l }}</b><span style="display: flex; flex-direction: column; gap: 2px; font-size: 14px;"><span>{{ lt.how }}</span><span style="opacity: .7; font-size: 13px;">ex. <b>{{ lt.ex }}</b> · 🗣️ <i>{{ lt.say }}</i></span></span></div></sc-for></div>
+          </section>
+          <section style="background: var(--color-surface); border-radius: 28px; padding: 22px 24px; display: flex; flex-direction: column; gap: 12px;">
+            <h2 style="font-size: 26px; margin: 0;">🇯🇵 Lire le japonais</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px;"><sc-for list="{{ svPJa }}" as="lt" hint-placeholder-count="6"><div style="display: flex; gap: 12px; align-items: center; background: var(--color-bg); border-radius: 16px; padding: 10px 14px;"><b style="font-family: var(--font-heading); font-weight: 400; font-size: 18px; min-width: 90px;">{{ lt.l }}</b><span style="display: flex; flex-direction: column; gap: 2px; font-size: 14px;"><span>{{ lt.how }}</span><span style="opacity: .7; font-size: 13px;">ex. <b>{{ lt.ex }}</b> · 🗣️ <i>{{ lt.say }}</i></span></span></div></sc-for></div>
+            <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; line-height: 1.5;"><sc-for list="{{ svPJaRules }}" as="ru" hint-placeholder-count="2"><li>{{ ru }}</li></sc-for></ul>
+          </section>
         </sc-if>
 
         <sc-if value="{{ svDefOn }}" hint-placeholder-val="{{ false }}">
@@ -2350,7 +2402,7 @@ window.mdtCsvX = (function () {
         </div>
         <sc-if value="{{ hasRecent }}" hint-placeholder-val="{{ false }}">
           <section style="display: flex; flex-direction: column; gap: 10px;">
-            <h2 style="font-size: 26px; margin: 0;">Dernières dégustations</h2>
+            <h2 style="font-size: 26px; margin: 0;">{{ recentTitle }}</h2>
             <sc-for list="{{ recentLogs }}" as="l" hint-placeholder-count="2">
               <article class="lcard" style="background: var(--color-surface); border-radius: 26px; padding: 18px 20px; display: flex; gap: 18px; align-items: flex-start;">
                 <div class="lbub" role="button" tabindex="0" onClick="{{ l.openDetail }}" title="Voir le détail de la dégustation" style="cursor: pointer; flex: none; width: 74px; height: 74px; border-radius: 50%; background: {{ l.noteBg }}; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1;">
@@ -4349,7 +4401,12 @@ class Component extends DCLogic {
         gout: r.gout || undefined,
         lore: r.fabrication || undefined,
         taste: r.degustation || undefined,
-        opinion: r.avis || undefined
+        opinion: r.avis || undefined,
+        region: r.province || undefined,
+        lat: isFinite(parseFloat(r.lat)) ? parseFloat(r.lat) : undefined,
+        lon: isFinite(parseFloat(r.lon)) ? parseFloat(r.lon) : undefined,
+        lat2: isFinite(parseFloat(r.lat2)) ? parseFloat(r.lat2) : undefined,
+        lon2: isFinite(parseFloat(r.lon2)) ? parseFloat(r.lon2) : undefined
       });
     });
     const owned = {};
@@ -4377,6 +4434,7 @@ class Component extends DCLogic {
 
   componentDidUpdate() {
     this.drawWheel(); this.syncSelects(); this.sessionWake();
+    if (this.state.view === 'geo') this.geoDraw();
     if (this.state.view === 'login') this.drawCaptcha();
     // Nouvelle page → on remonte en haut (sinon, sur téléphone, la page suivante garde le scroll de la précédente)
     const S = this.state; const pk = [S.view, S.key, S.prodId, S.gearId, S.group, S.sub, S.profUser, S.sharedLogId, S.sessionId, S.cerIdx, S.ii, S.ci].join('|');
@@ -4937,6 +4995,7 @@ class Component extends DCLogic {
     };
   }
 
+  addedTs(o) { return this.idTs(o && o.id) || (o && /^\d{4}-\d{2}-\d{2}/.test(o.achat || '') ? Date.parse(String(o.achat).slice(0, 10) + 'T12:00:00') : null); }
   idTs(id) { const n = parseInt(String(id || '').slice(1), 36); return n > 1.5e12 && n < 2.2e12 ? n : null; }
 
   // ce qui manque ou cloche sur un élément des Données (filtre « ⚠️ À compléter »)
@@ -6026,7 +6085,7 @@ class Component extends DCLogic {
         Object.keys(this.families).forEach(k => this.listFor(k, true).filter(t => String(t.fr || '').indexOf('⏳') !== 0).forEach(t => { const parts = String(t.origin || '').split(',').map(x => x.trim()).filter(Boolean);
           const pays = t.pays || parts[parts.length - 1] || '—'; const region = parts.length > 1 ? parts[parts.length - 2] : '—';
           const nS = this.collection().filter(o => this.norm(o.the) === this.norm(t.name)).length;
-          L.push({ key: 'e:' + k + ':' + t.name, name: t.name, sub: famName(k), fam: k, a: { fam: famName(k), pays: pays, region: region, ox: OX[k] != null ? OX[k] : null, n: nS } }); }));
+          L.push({ key: 'e:' + k + ':' + t.name, name: t.name, sub: famName(k), fam: k, a: { fam: famName(k), pays: pays, region: region, ox: OX[k] != null ? OX[k] : null, n: nS, lat: t.lat, lon: t.lon, gout: t.gout || '', fr: t.fr || '', profil: (this.families[k] || {}).profil || '', recolte: t.recolte || '' } }); }));
         return L;
       }
       const a = this.getAdds(); const owners = src === 'salon' ? new Set(sl ? sl.members || [] : [me]) : new Set([me]);
@@ -6051,6 +6110,9 @@ class Component extends DCLogic {
     const me = this.me(); const P = this.tdlPool(src, me); const day = mdtToday();
     let T = null; try { T = JSON.parse(localStorage.getItem(this.tdlKey(src, me)) || 'null'); } catch (e) {}
     const rv = this.tdlRv(src);
+    { const slx = src === 'salon' ? this.tdlSalon(me) : null; const C = this.tdlCloudGet(src, slx ? slx.id : null);
+      if (C && C.day === day && (C.rv || 0) === rv && (!T || T.day !== day || (T.rv || 0) !== rv || this.tdlBest(T, C) === C)) { T = Object.assign({}, C); try { localStorage.setItem(this.tdlKey(src, me), JSON.stringify(T)); } catch (e) {} }
+      const CS = ((this.prefsOf(me) || {}).tdlS || {})[src]; if (CS) { try { const ls = JSON.parse(localStorage.getItem('mdt-tdl3-' + src) || '{}'); if ((CS.played || 0) > (ls.played || 0)) localStorage.setItem('mdt-tdl3-' + src, JSON.stringify(CS)); } catch (e) {} } }
     if (!T || T.day !== day || (T.rv || 0) !== rv || !P.some(x => x.key === T.target)) {
       if (!P.length) { this.setState({ tdl: { src: src, empty: true, guesses: [] } }); return; }
       const keys = P.map(x => x.key).sort(); let h = 2166136261; const sl = src === 'salon' ? this.tdlSalon(me) : null; const seed = 'v3|' + day + '|' + src + '|' + (src === 'mine' ? me : sl ? sl.id : '') + (rv ? '|r' + rv : '');
@@ -6063,19 +6125,34 @@ class Component extends DCLogic {
   tdlPublish(T, v) { if (!T || T.src === 'mine' || !this.state.session) return; const won = v[0] === 'W'; const tries = won ? (parseInt(v.slice(1), 10) || 8) : Math.max(1, Math.min(8, (T.guesses || []).length || 1));
     const row = { day: T.day, src: T.src, scope: T.src === 'salon' ? (T.sid || '') : '', nom: this.me(), won: won, tries: tries, pts: won ? Math.max(1, 9 - tries) : 0, rv: T.rv || 0 };
     this.lgQueue(q => q.filter(x => !(x.day === row.day && x.src === row.src && x.scope === row.scope)).concat([row])); this.lgFlush(); }
-  tdlSave(T) { try { localStorage.setItem(this.tdlKey(T.src, this.me()), JSON.stringify(T)); } catch (e) {} }
-  tdlStatus(src) { const me = this.me(); try { const T = JSON.parse(localStorage.getItem(this.tdlKey(src, me)) || 'null'); if (!T || T.day !== mdtToday() || (T.rv || 0) !== this.tdlRv(src)) return { txt: 'À jouer aujourd’hui', done: false }; return T.done ? { txt: T.won ? '✅ Trouvé en ' + T.guesses.length + ' essai' + (T.guesses.length > 1 ? 's' : '') : '❌ Pas trouvé', done: true } : { txt: '⏳ En cours · ' + T.guesses.length + '/8', done: false }; } catch (e) { return { txt: 'À jouer aujourd’hui', done: false }; } }
+  tdlSave(T) { try { localStorage.setItem(this.tdlKey(T.src, this.me()), JSON.stringify(T)); } catch (e) {} this.tdlCloudPut(T); }
+  // partie du jour gardée aussi dans le profil (base) : on la retrouve sur le téléphone comme sur le PC
+  tdlCloudKey(T) { return T.src === 'salon' ? 'salon-' + (T.sid || '-') : T.src; }
+  tdlCloudGet(src, sid) { const G = (this.prefsOf(this.me()) || {}).tdlG || {}; return G[src === 'salon' ? 'salon-' + (sid || '-') : src] || null; }
+  tdlCloudPut(T) { if (!T || !T.day || !this.me() || !this.state.session) return; const day = T.day; const G0 = (this.prefsOf(this.me()) || {}).tdlG || {}; const G = {};
+    Object.keys(G0).forEach(k => { if (G0[k] && G0[k].day === day) G[k] = G0[k]; });
+    G[this.tdlCloudKey(T)] = { day: T.day, src: T.src, rv: T.rv || 0, sid: T.sid || null, target: T.target, guesses: (T.guesses || []).slice(), done: !!T.done, won: !!T.won };
+    const st = (() => { try { return JSON.parse(localStorage.getItem('mdt-tdl3-' + T.src) || 'null'); } catch (e) { return null; } })();
+    const S = Object.assign({}, (this.prefsOf(this.me()) || {}).tdlS || {}); if (st) S[T.src] = st;
+    this.setPrefs({ tdlG: G, tdlS: S }); }
+  // garde la version la plus avancée (locale ou en base) d'une même partie
+  tdlBest(a, b) { if (!a) return b; if (!b) return a; if (a.day !== b.day || (a.rv || 0) !== (b.rv || 0) || a.target !== b.target) return a; if (!!b.done !== !!a.done) return b.done ? b : a; return (b.guesses || []).length > (a.guesses || []).length ? b : a; }
+  tdlStatus(src) { const me = this.me(); try { const sl = src === 'salon' ? this.tdlSalon(me) : null; const T = this.tdlBest(JSON.parse(localStorage.getItem(this.tdlKey(src, me)) || 'null'), this.tdlCloudGet(src, sl ? sl.id : null)); if (!T || T.day !== mdtToday() || (T.rv || 0) !== this.tdlRv(src)) return { txt: 'À jouer aujourd’hui', done: false }; return T.done ? { txt: T.won ? '✅ Trouvé en ' + T.guesses.length + ' essai' + (T.guesses.length > 1 ? 's' : '') : '❌ Pas trouvé', done: true } : { txt: '⏳ En cours · ' + T.guesses.length + '/8', done: false }; } catch (e) { return { txt: 'À jouer aujourd’hui', done: false }; } }
   tdlView(me) {
     if (!this._lgFlushAt || Date.now() - this._lgFlushAt > 30000) { this._lgFlushAt = Date.now(); setTimeout(() => this.lgFlush(), 0); }
     const T = this.state.tdl || null; const src = this.state.tdlSrc || (T && T.src) || 'mine';
     const sl0 = src === 'salon' ? this.tdlSalon(me) : null;
     if (!T || T.src !== src || (T.day && T.day !== mdtToday()) || (sl0 && T.sid !== sl0.id) || (T.day && (T.rv || 0) !== this.tdlRv(src))) { setTimeout(() => this.tdlLoad(src), 0); }
+    else if (T.day) { const C = this.tdlCloudGet(src, sl0 ? sl0.id : null); if (C && this.tdlBest(T, C) === C && C !== T && ((C.guesses || []).length > (T.guesses || []).length || (C.done && !T.done))) setTimeout(() => this.tdlLoad(src), 0); }
     const P = this.tdlPool(src, me); const byKey = new Map(P.map(x => [x.key, x]));
     const target = T && byKey.get(T.target); const MAX = 8;
-    const COLS = src === 'ency' ? [['fam', 'Famille'], ['pays', 'Pays'], ['region', 'Région'], ['ox', 'Oxydation'], ['n', 'Sachets à la maison']]
+    const COLS = src === 'ency' ? [['fam', 'Famille'], ['pays', 'Pays'], ['region', 'Région'], ['dist', 'Distance'], ['ox', 'Oxydation'], ['n', 'Sachets à la maison']]
       : [['fam', 'Famille'], ['the', 'Thé'], ['pays', 'Pays'], ['marque', 'Boutique'], ['note', 'Note moy.'], ['prix', 'Prix /100 g'], ['nLog', 'Dégust.'], ['tags', 'Goûts communs']].concat(src === 'salon' ? [['owners', 'À qui']] : []);
     const OK = '#cfe3c6', MID = '#f5ddb0', NO = '#efcfc6';
     const cell = (k, g) => { const gv = g.a[k], tv = target.a[k];
+      if (k === 'dist') { const A = g.a, B = target.a; if (A.lat == null || B.lat == null) return { txt: '?', bg: NO };
+        const d = this.geoKm(A.lat, A.lon, B.lat, B.lon); if (d < 40) return { txt: '📍 sur place', bg: OK };
+        return { txt: this.geoDistTxt(d) + ' ' + this.geoArrow(A.lat, A.lon, B.lat, B.lon), bg: d < 600 ? MID : NO }; }
       if (k === 'tags') { const c = (gv || []).filter(x => (tv || []).indexOf(x) >= 0); const same = c.length && c.length === (gv || []).length && c.length === (tv || []).length; return { txt: c.length ? c.slice(0, 3).join(', ') : 'aucun', bg: same ? OK : c.length ? MID : NO }; }
       if (k === 'owners') { const c = (gv || []).filter(x => (tv || []).indexOf(x) >= 0); return { txt: (gv || []).join(', ') || '—', bg: c.length === (gv || []).length && c.length === (tv || []).length ? OK : c.length ? MID : NO }; }
       if (['ox', 'n', 'note', 'prix', 'nLog'].indexOf(k) >= 0) { const f = v => v == null ? '?' : (k === 'ox' ? v + ' %' : k === 'prix' ? String(v).replace('.', ',') + ' €' : String(v).replace('.', ','));
@@ -6099,8 +6176,11 @@ class Component extends DCLogic {
       const nt = Object.assign({}, t0, { guesses: gs, done: fin, won: won }); this.tdlSave(nt); this.setState({ tdlQ: '', tdl: nt }); if (fin) this.tdlPublish(nt, won ? 'W' + gs.length : 'L'); };
     // indices offerts au fil des essais
     const hints = [];
+    if (target && src === 'ency' && guesses.length >= 2) hints.push('En bouche : ' + (target.a.gout || target.a.profil || '—').replace(/\.$/, '') + '.');
     if (target && guesses.length >= 3) hints.push('Il commence par « ' + target.name.charAt(0).toUpperCase() + ' » et compte ' + target.name.replace(/\s/g, '').length + ' lettres.');
-    if (target && guesses.length >= 5) hints.push(src === 'ency' ? 'Origine : ' + target.a.region + ', ' + target.a.pays + '.' : 'Thé de l’encyclopédie : ' + target.a.the + '.');
+    if (target && src === 'ency' && guesses.length >= 4) hints.push('Origine : ' + [target.a.region !== '—' ? target.a.region : '', target.a.pays].filter(Boolean).join(', ') + '.');
+    if (target && src === 'ency' && guesses.length >= 6 && (target.a.fr || target.a.recolte)) hints.push(target.a.fr ? 'Son nom veut dire : « ' + target.a.fr + ' ».' : target.a.recolte);
+    if (target && src !== 'ency' && guesses.length >= 5) hints.push('Thé de l’encyclopédie : ' + target.a.the + '.');
     if (target && guesses.length >= 7 && src !== 'ency') hints.push('Boutique : ' + target.a.marque + '.');
     const sls = src === 'salon' ? this.tdlSalons(me) : []; const slOn = src === 'salon' ? this.tdlSalon(me) : null;
     return { tdlSalonPick: sls.length > 1, tdlSalonList: sls.map(x => { const on = slOn && x.id === slOn.id; return { label: '🏮 ' + (x.name || 'Salon'), on: on, bg: on ? 'var(--color-accent)' : 'var(--color-surface)', fg: on ? '#fff' : 'var(--color-text)', go: () => { this.setState({ tdlSalonId: x.id }); setTimeout(() => this.tdlLoad('salon'), 0); } }; }),
@@ -6128,7 +6208,104 @@ class Component extends DCLogic {
       tdlOthers: [['mine', '🍵 Mes thés'], ['salon', '🏮 Mon salon'], ['ency', '📖 Encyclopédie']].filter(x => x[0] !== src).map(x => ({ label: x[1] + ' · ' + this.tdlStatus(x[0]).txt, go: () => { this.setState({ tdlSrc: x[0] }); this.tdlLoad(x[0]); } })),
       tdlCards: rows.map(r => ({ name: r.name, ok: r.ok, tiles: r.cells.map((c, k) => ({ lbl: COLS[k][1], txt: c.txt, bg: c.bg })) })), tdlGiveUp: () => { const t0 = this.state.tdl; if (t0 && !t0.done && window.confirm('Abandonner et voir la réponse ?')) { try { const st = JSON.parse(localStorage.getItem('mdt-tdl3-' + src) || '{}'); st.played = (st.played || 0) + 1; st.streak = 0; localStorage.setItem('mdt-tdl3-' + src, JSON.stringify(st)); } catch (e) {} const nt = Object.assign({}, t0, { done: true, won: false }); this.tdlSave(nt); this.setState({ tdl: nt }); this.tdlPublish(nt, 'L'); } },
       tdlStats: (stats.played || 0) + ' partie' + ((stats.played || 0) > 1 ? 's' : '') + ' · ' + (stats.played ? Math.round((stats.won || 0) / stats.played * 100) : 0) + ' % gagnées · série ' + (stats.streak || 0) + ' (record ' + (stats.best || 0) + ')',
-      tdlLegend: [['#cfe3c6', 'Exact'], ['#f5ddb0', 'Proche (même famille, même pays, ±15 %, goûts en commun)'], ['#efcfc6', 'Faux']].map(x => ({ bg: x[0], txt: x[1] })) };
+      tdlLegend: [['#cfe3c6', 'Exact'], ['#f5ddb0', src === 'ency' ? 'Proche (même pays, à moins de 600 km, ±15 %)' : 'Proche (même famille, même pays, ±15 %, goûts en commun)'], ['#efcfc6', 'Faux']].map(x => ({ bg: x[0], txt: x[1] })) };
+  }
+
+  // ---------- 🌍 Théogesseur : 5 thés de l'encyclopédie par jour, on clique leur origine sur la carte
+  geoPool() { return this.memo('geoPool', '', () => { const L = [];
+    Object.keys(this.families).forEach(k => this.listFor(k, true).forEach(t => { if (t.lat == null || t.lon == null || String(t.fr || '').indexOf('⏳') === 0) return;
+      const pts = [[t.lat, t.lon]].concat(t.lat2 != null && t.lon2 != null ? [[t.lat2, t.lon2]] : []);
+      L.push({ key: 'e:' + k + ':' + t.name, name: t.name, fam: k, famName: (this.families[k] || {}).name || '', origin: t.origin || '', gout: t.gout || '', profil: (this.families[k] || {}).profil || '', pts: pts }); }));
+    return L; }); }
+  geoGet(me) { let G = null; try { G = JSON.parse(localStorage.getItem('mdt-geo-day-' + me) || 'null'); } catch (e) {} const C = (this.prefsOf(me) || {}).geoG || null;
+    const day = mdtToday(), rv = this.tdlRv('geo'); const ok = x => x && x.day === day && (x.rv || 0) === rv;
+    if (ok(C) && (!ok(G) || (C.done && !G.done) || (C.guesses || []).length > (G.guesses || []).length)) G = C;
+    return ok(G) ? G : null; }
+  geoNew(me) { const P = this.geoPool(); if (!P.length) return null; const day = mdtToday(), rv = this.tdlRv('geo');
+    const keys = P.map(x => x.key).sort(); let h = 2166136261; const seed = 'geo|' + day + (rv ? '|r' + rv : ''); for (let i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    const picks = []; let n = 0; while (picks.length < Math.min(5, keys.length) && n < 500) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; h = (h + 0x9e3779b9) >>> 0; const k = keys[h % keys.length]; if (picks.indexOf(k) < 0) picks.push(k); n++; }
+    return { day: day, rv: rv, picks: picks, guesses: [], reveal: false, done: false }; }
+  geoSave(G) { const me = this.me(); try { localStorage.setItem('mdt-geo-day-' + me, JSON.stringify(G)); } catch (e) {} if (this.state.session && me) this.setPrefs({ geoG: G }); this.setState({ geo: G }); }
+  geoScore(km) { return km < 25 ? 100 : Math.max(0, Math.round(100 * Math.exp(-km / 700))); }
+  geoValidate() { const G = this.state.geo; const pin = this._geoPin; if (!G || G.done || G.reveal || !pin) return; const P = this.geoPool(); const t = P.find(x => x.key === G.picks[G.guesses.length]); if (!t) return;
+    const km = Math.min(...t.pts.map(p => this.geoKm(pin[1], pin[0], p[0], p[1]))); const g = { lat: pin[1], lon: pin[0], km: Math.round(km), pts: this.geoScore(km) };
+    this._geoPin = null; const nG = Object.assign({}, G, { guesses: G.guesses.concat([g]), reveal: true }); this.geoSave(nG); this.setState({ geoPin: null }); this._geoFit = true; }
+  geoNext() { const G = this.state.geo; if (!G || !G.reveal) return; const fin = G.guesses.length >= G.picks.length; const nG = Object.assign({}, G, { reveal: false, done: fin }); this.geoSave(nG); this._geoFitHome = true;
+    if (fin) { const tot = nG.guesses.reduce((t, x) => t + x.pts, 0); try { const st = JSON.parse(localStorage.getItem('mdt-geo-st') || '{}'); st.played = (st.played || 0) + 1; st.best = Math.max(st.best || 0, tot); st.sum = (st.sum || 0) + tot; localStorage.setItem('mdt-geo-st', JSON.stringify(st)); } catch (e) {}
+      if (this.state.session) { const row = { day: nG.day, src: 'geo', scope: '', nom: this.me(), won: tot >= 250, tries: Math.max(1, Math.min(5, nG.guesses.length)), pts: Math.min(10, Math.round(tot / 50)), rv: nG.rv || 0 };
+        this.lgQueue(q => q.filter(x => !(x.day === row.day && x.src === 'geo')).concat([row])); this.lgFlush(); } } }
+  geoStatus(me) { const G = this.geoGet(me); if (!G) return 'À jouer aujourd’hui'; const tot = (G.guesses || []).reduce((t, x) => t + x.pts, 0); return G.done ? '✅ ' + tot + ' / ' + (G.picks.length * 100) + ' pts' : '⏳ En cours · ' + (G.guesses || []).length + '/' + G.picks.length; }
+  geoView(me) {
+    let G = this.state.geo; const day = mdtToday();
+    const fresh = this.geoGet(me);
+    if (!G || G.day !== day || (G.rv || 0) !== this.tdlRv('geo') || (fresh && fresh !== G && ((fresh.guesses || []).length > (G.guesses || []).length || (fresh.done && !G.done)))) { G = fresh || this.geoNew(me); if (G) setTimeout(() => { if (this.state.geo !== G) this.setState({ geo: G }); }, 0); }
+    const P = this.geoPool(); if (!G || !P.length) return { geoEmpty: true };
+    const i = Math.min(G.guesses.length - (G.reveal ? 1 : 0), G.picks.length - 1); const t = P.find(x => x.key === G.picks[i]) || P[0];
+    const last = G.reveal ? G.guesses[G.guesses.length - 1] : null; const tot = G.guesses.reduce((s0, x) => s0 + x.pts, 0);
+    const st = (() => { try { return JSON.parse(localStorage.getItem('mdt-geo-st') || '{}'); } catch (e) { return {}; } })();
+    this._geoT = { t: t, last: last, G: G, P: P };
+    const fk = t.fam;
+    return { geoEmpty: false, geoPlaying: !G.done, geoDone: !!G.done, geoStep: 'Thé ' + (i + 1) + ' / ' + G.picks.length, geoName: t.name, geoFam: t.famName, geoFamC: fk && this.families[fk] ? this.families[fk].color : 'var(--color-neutral-300)',
+      geoGout: (t.gout || t.profil || '').replace(/\.$/, ''), geoTot: tot + ' pt' + (tot > 1 ? 's' : ''), geoPinOk: !!this.state.geoPin && !G.reveal, geoPinNo: !this.state.geoPin && !G.reveal,
+      geoReveal: !!G.reveal, geoLastTxt: last ? (last.km < 25 ? '🎯 En plein dans le mille !' : '📏 ' + this.geoDistTxt(last.km) + ' de la bonne origine') : '', geoLastPts: last ? '+' + last.pts + ' pts' : '', geoOrigin: t.origin,
+      geoNextTxt: G.guesses.length >= G.picks.length ? 'Voir mon score' : 'Thé suivant →', geoValidate: () => this.geoValidate(), geoNext: () => this.geoNext(),
+      geoRows: G.picks.map((k, j) => { const x = P.find(z => z.key === k) || {}; const g = G.guesses[j]; return { n: String(j + 1), name: g ? x.name : '?', origin: g ? x.origin : '', km: g ? this.geoDistTxt(g.km) : '—', pts: g ? g.pts + ' pts' : '' }; }),
+      geoFinal: tot + ' / ' + (G.picks.length * 100), geoLeague: 'Ligue : +' + Math.min(10, Math.round(tot / 50)) + ' pts', geoNext2: (() => { const n = new Date(); const tm = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1); const m = Math.round((tm - n) / 60000); return 'Prochains thés dans ' + Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0'); })(),
+      geoStats: (st.played || 0) + ' partie' + ((st.played || 0) > 1 ? 's' : '') + (st.played ? ' · moyenne ' + Math.round((st.sum || 0) / st.played) + ' · record ' + (st.best || 0) : ''),
+      geoLgOk: !!this.salonOf(me), geoLg: () => { const m = this.salonOf(me); if (m) this.setState({ view: 'salon', slCur: m.id, slTab: 'lig', slAdd: false }); },
+      geoShare: async () => { const lines = G.guesses.map(g => (g.pts >= 90 ? '🟩' : g.pts >= 50 ? '🟨' : g.pts >= 15 ? '🟧' : '🟥') + ' ' + this.geoDistTxt(g.km)); const txt = '🌍 Théogesseur · ' + this.fmtDate(G.day) + ' · ' + tot + '/' + (G.picks.length * 100) + '\n' + lines.join('\n') + '\nhttps://lunanimithe.fr';
+        try { if (navigator.share) await navigator.share({ text: txt }); else { await navigator.clipboard.writeText(txt); this.flash('Résultat copié ✓'); } } catch (e) {} },
+      geoZoomAsia: () => { this._geoFitHome = true; this.geoPaint(); }, geoZoomWorld: () => { const M = (document.getElementById('geo-map') || {})._geo; if (M) M.svg.transition().duration(500).call(M.zoom.transform, window.d3.zoomIdentity); } };
+  }
+  geoLib() { if (window.d3 && window.topojson) return Promise.resolve();
+    if (!this._geoLibP) { const load = src => new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = src; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
+      this._geoLibP = (window.d3 ? Promise.resolve() : load('./vendor/d3.min.js')).then(() => window.topojson ? null : load('./vendor/topojson-client.min.js')); }
+    return this._geoLibP; }
+  geoDraw() {
+    const el = document.getElementById('geo-map'); if (!el) return;
+    if (!window.d3 || !window.topojson) { this.geoLib().then(() => this.geoDraw(), () => {}); return; }
+    const d3 = window.d3;
+    if (!this._geoTopo) { if (!this._geoTopoP) this._geoTopoP = Promise.all([d3.json('./vendor/countries-110m.json'), d3.json('./vendor/cn-atlas.json').catch(() => null), d3.json('./vendor/japan.topojson').catch(() => null)]).then(r => { this._geoTopo = r; this.geoDraw(); }); return; }
+    if (el._geo) { this.geoPaint(); return; }
+    const W = 1000, H = 560; const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+    const [topo, cn, jp] = this._geoTopo;
+    const land = window.topojson.feature(topo, topo.objects.countries).features.filter(f => f.properties.name !== 'Antarctica');
+    const proj = d3.geoMercator().fitExtent([[10, 10], [W - 10, H - 10]], { type: 'MultiPoint', coordinates: [[-170, -45], [178, 70], [0, -45], [0, 70]] });
+    const path = d3.geoPath(proj);
+    const svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).style('display', 'block').style('width', '100%').style('height', 'auto').style('cursor', 'crosshair').style('touch-action', 'none');
+    svg.append('rect').attr('width', W).attr('height', H).attr('fill', css('--color-surface') || '#efe3cf');
+    const root = svg.append('g');
+    root.append('g').selectAll('path').data(land).join('path').attr('d', path).attr('fill', css('--color-neutral-200') || '#e8dcc8').attr('stroke', css('--color-neutral-400') || '#b9a98e').attr('stroke-width', 0.6).attr('vector-effect', 'non-scaling-stroke');
+    const sub = [];
+    if (cn) window.topojson.feature(cn, cn.objects.provinces).features.forEach(f => sub.push(f));
+    if (jp) window.topojson.feature(jp, jp.objects.japan).features.forEach(f => sub.push(f));
+    root.append('g').selectAll('path').data(sub).join('path').attr('d', path).attr('fill', 'none').attr('stroke', css('--color-neutral-400') || '#b9a98e').attr('stroke-opacity', 0.55).attr('stroke-width', 0.35).attr('vector-effect', 'non-scaling-stroke');
+    const marks = root.append('g');
+    const M = { svg: svg, root: root, marks: marks, proj: proj, k: 1, W: W, H: H };
+    M.zoom = d3.zoom().scaleExtent([1, 80]).translateExtent([[-W * 0.2, -H * 0.2], [W * 1.2, H * 1.2]]).on('zoom', e => { root.attr('transform', e.transform); M.k = e.transform.k; this.geoPaint(); });
+    svg.call(M.zoom).on('dblclick.zoom', null);
+    svg.on('click', e => { const G = this.state.geo; if (!G || G.done || G.reveal) return; const pt = d3.pointer(e, root.node()); const ll = proj.invert(pt); if (!ll) return; this._geoPin = ll; this.setState({ geoPin: ll }); this.geoPaint(); });
+    M.home = () => { const b = path.bounds({ type: 'MultiPoint', coordinates: [[62, -2], [152, 47]] }); const sc = Math.min(W / (b[1][0] - b[0][0]), H / (b[1][1] - b[0][1])) * 0.95; return d3.zoomIdentity.translate(W / 2, H / 2).scale(sc).translate(-(b[0][0] + b[1][0]) / 2, -(b[0][1] + b[1][1]) / 2); };
+    el._geo = M; svg.call(M.zoom.transform, M.home());
+    this.geoPaint();
+  }
+  geoPaint() {
+    const el = document.getElementById('geo-map'); const M = el && el._geo; const d3 = window.d3; if (!M || !d3) return;
+    const G = this.state.geo; const info = this._geoT || {}; const k = M.k || 1; const r = 7 / k;
+    M.marks.selectAll('*').remove();
+    const at = (lat, lon) => M.proj([lon, lat]);
+    const pinAt = (ll, col) => { const p = M.proj(ll); M.marks.append('circle').attr('cx', p[0]).attr('cy', p[1]).attr('r', r).attr('fill', col).attr('stroke', '#fff').attr('stroke-width', 2 / k); };
+    if (G && !G.reveal && this._geoPin) pinAt(this._geoPin, '#c0632f');
+    if (G && G.reveal && info.last && info.t) {
+      const g = info.last; const best = info.t.pts.slice().sort((a, b) => this.geoKm(g.lat, g.lon, a[0], a[1]) - this.geoKm(g.lat, g.lon, b[0], b[1]))[0];
+      const a = at(g.lat, g.lon), b = at(best[0], best[1]);
+      M.marks.append('line').attr('x1', a[0]).attr('y1', a[1]).attr('x2', b[0]).attr('y2', b[1]).attr('stroke', '#2a2420').attr('stroke-width', 1.6 / k).attr('stroke-dasharray', (6 / k) + ' ' + (4 / k));
+      info.t.pts.forEach(p => { const q = at(p[0], p[1]); M.marks.append('circle').attr('cx', q[0]).attr('cy', q[1]).attr('r', r * 1.25).attr('fill', '#4f7a3d').attr('stroke', '#fff').attr('stroke-width', 2 / k); M.marks.append('text').attr('x', q[0]).attr('y', q[1] - r * 1.8).attr('text-anchor', 'middle').attr('font-size', 13 / k).attr('font-family', 'Figtree, system-ui, sans-serif').attr('paint-order', 'stroke').attr('stroke', '#fff').attr('stroke-width', 3 / k).attr('fill', '#2a2420').text(info.t.name); });
+      pinAt([g.lon, g.lat], '#c0632f');
+      if (this._geoFit) { this._geoFit = false; const xs = [a[0], b[0]], ys = [a[1], b[1]]; const w = Math.max(60, Math.abs(xs[0] - xs[1])), h = Math.max(40, Math.abs(ys[0] - ys[1])); const sc = Math.max(1, Math.min(40, 0.6 * Math.min(M.W / w, M.H / h)));
+        setTimeout(() => M.svg.transition().duration(700).call(M.zoom.transform, d3.zoomIdentity.translate(M.W / 2, M.H / 2).scale(sc).translate(-(xs[0] + xs[1]) / 2, -(ys[0] + ys[1]) / 2)), 30); }
+    }
+    if (this._geoFitHome) { this._geoFitHome = false; setTimeout(() => M.svg.transition().duration(600).call(M.zoom.transform, M.home()), 30); }
   }
   // ---------- 🎯 Devine le thé (multi-écrans : un maître du jeu, des joueurs)
   // ---------- 🏆 Ligue du salon : scores du Theordle (« Mon salon » + « Encyclopédie ») stockés dans la table mdt_tdl_scores
@@ -6146,7 +6323,7 @@ class Component extends DCLogic {
   lgAddDays(day, n) { const d = new Date(day + 'T12:00:00'); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   lgRank(sal, rows, from, to) {
     const M = sal.members || []; const T = {}; M.forEach(u => { T[u] = { u: u, pts: 0, played: 0, won: 0 }; });
-    rows.forEach(x => { const day = String(x.day).slice(0, 10); if (day < from || day > to || !T[x.nom]) return; if (!(x.src === 'ency' || (x.src === 'salon' && x.scope === sal.id))) return;
+    rows.forEach(x => { const day = String(x.day).slice(0, 10); if (day < from || day > to || !T[x.nom]) return; if (!(x.src === 'ency' || x.src === 'geo' || (x.src === 'salon' && x.scope === sal.id))) return;
       T[x.nom].played++; if (x.won) T[x.nom].won++; T[x.nom].pts += x.pts || 0; });
     return M.map(u => T[u]).sort((x, y) => y.pts - x.pts || y.won - x.won || x.u.localeCompare(y.u, 'fr')); }
   lgView(sal, me) {
@@ -7264,7 +7441,7 @@ class Component extends DCLogic {
   async applyUpdate(force) {
     if (!force && this.updateBusy()) { this.setState({ newVer: true }); clearTimeout(this._updT); this._updT = setTimeout(() => this.applyUpdate(), 30000); return; }
     // vide le cache du navigateur pour les fichiers du site, puis recharge
-    const files = [location.pathname, 'version.js', 'savoir.js', 'teapets.js', 'i18n.js', 'supabase-config.js', 'support.js', 'image-slot.js', 'crop.js'];
+    const files = [location.pathname, 'version.js', 'savoir.js', 'prononciation.js', 'thes.csv', 'teapets.js', 'i18n.js', 'supabase-config.js', 'support.js', 'image-slot.js', 'crop.js'];
     try { await Promise.all(files.map(f => fetch(f, { cache: 'reload' }).catch(() => {}))); } catch (e) {}
     try { sessionStorage.setItem('mdt-updated', '1'); } catch (e) {}
     location.reload();
@@ -7426,6 +7603,12 @@ class Component extends DCLogic {
   // photos d'une dégustation : [{ u: url, i: '1' | '2' | 'sec' | 'mouil' | '' }] (ancien champ « photo » unique repris)
   logPhotos(l) { if (!l) return []; if (Array.isArray(l.photos)) return l.photos.filter(p => p && p.u); return l.photo ? [{ u: l.photo, i: '' }] : []; }
   photoInfLbl(i) { return i === 'sec' ? 'Feuilles sèches' : i === 'mouil' ? 'Feuilles infusées' : /^\d+$/.test(i || '') ? (i === '1' ? '1re' : i + 'e') + ' infusion' : ''; }
+  qtyIsUnit(v) { return /\d\s*(u|unités?|units?|boules?|pi[eè]ces?|perles?|mini)\b/i.test(String(v == null ? '' : v)) || /^\s*(u|unités?)\b/i.test(String(v || '')); }
+  qtyIsGram(v) { return /\d\s*(g|gr|grammes?)\b/i.test(String(v == null ? '' : v)); }
+  // quantité d'une dégustation dans l'unité du sachet (grammes ou unités) ; 0 si incompatible
+  logAmt(l, o) { const n = this.qtyNum(l.qty) || 0; if (!n) return 0; const unitS = o && o.prixMode === 'unite';
+    if (unitS) return this.qtyIsGram(l.qty) ? 0 : n;
+    return this.qtyIsUnit(l.qty) ? 0 : n; }
   qtyNum(v) { const m = String(v == null ? '' : v).replace(',', '.').match(/\d+(\.\d+)?/); return m ? parseFloat(m[0]) : null; }
 
   logTs(l) { const t = parseInt(String(l.id || '').slice(1), 36); return isNaN(t) ? 0 : t; }
@@ -7453,16 +7636,19 @@ class Component extends DCLogic {
     const unit = o.prixMode === 'unite' ? ' u' : ozM ? ' oz' : ' g';
     const fmt = x => ozM ? this.nFr(x / 28.3495, 2) : (Math.round(x * 10) / 10).toString().replace('.', ',');
     let left, used;
+    // une dégustation notée en unités (« 1u ») ne se retire pas d'un sachet compté en grammes : 1 unité ≠ 1 g
+    const amt = l => this.logAmt(l, o); const otherU = logs.filter(l => o.prixMode !== 'unite' && this.qtyIsUnit(l.qty)).reduce((t, l) => t + (this.qtyNum(l.qty) || 0), 0);
     if (adj) {
-      used = logs.filter(l => this.logTs(l) > adj.ts).reduce((t, l) => t + (this.qtyNum(l.qty) || 0), 0);
+      used = logs.filter(l => this.logTs(l) > adj.ts).reduce((t, l) => t + amt(l), 0);
       left = Math.max(0, adj.left - used);
     } else {
-      used = logs.reduce((t, l) => t + (this.qtyNum(l.qty) || 0), 0);
+      used = logs.reduce((t, l) => t + amt(l), 0);
       left = Math.max(0, init0 - used);
     }
     const init = Math.max(init0 || 0, adj ? adj.left : 0) || 1;
+    const uTxt = otherU ? ' · ' + fmt(otherU) + ' unité' + (otherU > 1 ? 's' : '') + ' infusée' + (otherU > 1 ? 's' : '') + ' (non déduite' + (otherU > 1 ? 's' : '') + ' du poids)' : '';
     return { left: left, init: init, used: used, pct: Math.min(100, Math.round(left / init * 100)),
-      txt: 'Reste ≈ ' + fmt(left) + unit + (init0 ? ' sur ' + fmt(init0) + unit : '') + (adj ? ' · mis à jour le ' + new Date(adj.ts).toLocaleDateString('fr-FR') : ''), unit: unit.trim() };
+      txt: 'Reste ≈ ' + fmt(left) + unit + (init0 ? ' sur ' + fmt(init0) + unit : '') + uTxt + (adj ? ' · mis à jour le ' + new Date(adj.ts).toLocaleDateString('fr-FR') : ''), unit: unit.trim(), uNote: uTxt };
   }
 
   portionsFor(o) {
@@ -7729,7 +7915,7 @@ class Component extends DCLogic {
     const cat = fk ? this.listFor(fk).find(t => this.norm(t.name) === this.norm(p.the || '')) : null;
     const isNum = /^\d+([.,]\d+)?$/.test(String(l.note || ''));
     const techs = this.opts().techs;
-    const techTxt = String(l.technique || '').split('+').map(x => x.trim()).filter(x => x && !/^x$/i.test(x)).map(c => { const t = techs.find(z => String(z.code).toUpperCase() === c.toUpperCase()); return t ? t.label + ' (' + t.code + ')' : c; }).join(', ');
+    const techTxt = this.techParts(l.technique, true).join(', ');
     const ok = v => v && !/^\s*[x-]\s*$/i.test(String(v));
     const infu = [['Temps', l.temps], ['Température', this.logTempTxt(l.temperature)], ['Quantité', this.logQtyTxt(l.qty, sa.prixMode === 'unite')], ['Technique', techTxt], ['Autre matériel', this.logGearRest(l)], ['Moment', l.repas]].filter(x => ok(x[1])).map(x => ({ k: x[0], v: x[1] }));
     const gear = this.logGearLinks(l, me);
@@ -7981,20 +8167,59 @@ class Component extends DCLogic {
       tkShowAvis: !!this.state.tkAvis, tkHideAvis: !this.state.tkAvis, tkToggleAvis: () => this.setState(s0 => ({ tkAvis: !s0.tkAvis })),
       tkGo: go });
   }
+  // ---------- Prononciation (prononciation.js) : syllabes « à la française » ou « à l'anglaise » selon la langue du site
+  pronLang() { return window.mdtLang === 'en' ? 'en' : 'fr'; }
+  pronNoTr(list) { const S = this._pronNT || (this._pronNT = new Set()); (list || []).forEach(x => { if (x) S.add(String(x).trim()); }); const cur = window.mdtNoTr || []; S.forEach(x => { if (cur.indexOf(x) < 0) cur.push(x); }); window.mdtNoTr = cur; }
+  pronGlo(g) {
+    const P = window.MDT_PRON; if (!P) return ''; const L = this.pronLang();
+    const lat = String(g.o || '').replace(/[^\sA-Za-zÀ-ÿāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü'’\/-]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (g.j) { const r = P.ja(g.r || (/[a-z]/i.test(lat) ? lat : g.t), L); return r ? r.txt : ''; }
+    if (!/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(lat)) return '';
+    const r = P.zh(lat, L); return r ? r.txt : '';
+  }
+  pronTea(t) {
+    const P = window.MDT_PRON; if (!P || !t) return ''; const L = this.pronLang();
+    const c = this.norm([t.pays, t.origin].join(' '));
+    const ja = /japon|japan/.test(c), zh = /chine|china|taiwan/.test(c); if (!ja && !zh) return '';
+    const name = String(t.name || ''); const par = (/\(([^)]*)\)/.exec(name) || [])[1] || '';
+    const f = x => { const r = ja ? P.ja(x, L) : P.zh(x, L); return r ? r.txt : ''; };
+    return f(name) || (par ? f(par) : '');
+  }
+  openEncTea(k, name) { const i = this.listFor(k).findIndex(t => this.norm(t.name) === this.norm(name)); this.setState(s0 => ({ view: 'tea', key: k, idx: Math.max(0, i), teaBack: s0.view, famBack: null, lexp: null })); try { window.scrollTo(0, 0); } catch (e) {} }
+
   // ---------- Apprendre : encyclopédie, défauts, roue des arômes ----------
   savoirView(me) {
     const S = window.MDT_SAVOIR || { cats: [], glossary: [], defects: [], wheel: [] };
     const tab = this.state.svTab || 'ency';
-    const tabs = [['ency', '📖', 'Encyclopédie'], ['def', '🩺', 'Défauts'], ['roue', '🎡', 'Roue des arômes']].map(t => ({ icon: t[1], label: t[2], on: t[0] === tab, bg: t[0] === tab ? 'var(--color-text)' : 'transparent', fg: t[0] === tab ? 'var(--color-bg)' : 'var(--color-text)', pick: () => this.setState({ svTab: t[0] }) }));
-    const out = { svTabs: tabs, svEncy: tab === 'ency', svDefOn: tab === 'def', svRoue: tab === 'roue', svCats: [], svGlo: [], svDef: [], svSeg: [], svAro: [] };
+    const tabs = [['ency', '📖', 'Encyclopédie'], ['pron', '🗣️', 'Guide de prononciation'], ['def', '🩺', 'Défauts'], ['roue', '🎡', 'Roue des arômes']].map(t => ({ icon: t[1], label: t[2], on: t[0] === tab, bg: t[0] === tab ? 'var(--color-text)' : 'transparent', fg: t[0] === tab ? 'var(--color-bg)' : 'var(--color-text)', pick: () => this.setState({ svTab: t[0] }) }));
+    const out = { svTabs: tabs, svEncy: tab === 'ency', svPronOn: tab === 'pron', svDefOn: tab === 'def', svRoue: tab === 'roue', svCats: [], svGlo: [], svDef: [], svSeg: [], svAro: [] };
     if (tab === 'ency') {
       const q = this.norm(this.state.svQ || ''); const cat = this.state.svCat || '';
       out.svQ = this.state.svQ || ''; out.svSetQ = e => this.setState({ svQ: e.target.value });
       out.svCats = [['', '✨', 'Tout']].concat(S.cats).map(c => ({ label: c[1] + ' ' + c[2], bg: c[0] === cat ? 'var(--color-accent)' : 'var(--color-bg)', fg: c[0] === cat ? '#fff' : 'var(--color-text)', pick: () => this.setState({ svCat: c[0] }) }));
       const catName = k => (S.cats.find(c => c[0] === k) || [])[2] || '';
-      out.svGlo = S.glossary.filter(g => (!cat || g.c === cat) && (!q || this.norm(g.t + ' ' + g.o + ' ' + g.d).indexOf(q) >= 0)).slice().sort((x, y) => x.t.localeCompare(y.t, 'fr'))
-        .map(g => ({ t: g.t, o: g.o || '', hasO: !!g.o, d: g.d, cat: catName(g.c), fams: (g.f || []).filter(k => this.families[k]).map(k => ({ name: this.families[k].name, go: () => this.openFamily(k) })), hasFams: (g.f || []).some(k => this.families[k]) }));
+      // les thés de l'encyclopédie (Modifier l'encyclopédie) rejoignent « Thés & appellations »
+      const gloN = new Set(S.glossary.map(g => this.norm(g.t)));
+      const teaG = [];
+      Object.keys(this.families).forEach(k => this.listFor(k, true).forEach((t, i) => { if (String(t.fr || '').indexOf('⏳') === 0 || gloN.has(this.norm(t.name))) return;
+        const fam = this.families[k].name; const orig = String(t.origin || '').trim();
+        const d = [t.lore || t.recolte || '', (fam + (orig ? ' · ' + orig : '')) + '.', t.gout ? 'Goût : ' + t.gout + '.' : ''].filter(Boolean).join(' ');
+        teaG.push({ t: t.name, o: t.fr && t.fr.indexOf('⏳') < 0 ? t.fr : '', c: 'type', d: d, tea: { k: k, i: i, name: t.name }, f: [k], p: this.pronTea(t) }); }));
+      const all = S.glossary.map(g => Object.assign({}, g, { p: this.pronGlo(g) })).concat(teaG);
+      out.svGlo = all.filter(g => (!cat || g.c === cat) && (!q || this.norm(g.t + ' ' + g.o + ' ' + g.d + ' ' + (g.p || '')).indexOf(q) >= 0)).slice().sort((x, y) => x.t.localeCompare(y.t, 'fr'))
+        .map(g => ({ t: g.t, o: g.o || '', hasO: !!g.o, p: g.p || '', hasP: !!g.p, d: g.d, cat: catName(g.c), fams: (g.f || []).filter(k => this.families[k]).map(k => ({ name: this.families[k].name, go: () => this.openFamily(k) })).concat(g.tea ? [{ name: '📖 Fiche du thé', go: () => this.openEncTea(g.tea.k, g.tea.name) }] : []), hasFams: (g.f || []).some(k => this.families[k]) || !!g.tea }));
+      this.pronNoTr(out.svGlo.map(g => g.p));
       out.svGloN = out.svGlo.length + ' terme' + (out.svGlo.length > 1 ? 's' : ''); out.svGloNone = !out.svGlo.length;
+    }
+    if (tab === 'pron') {
+      const P = (S.pron || {}); const L = this.pronLang();
+      const say = (txt, ja) => { const r = window.MDT_PRON && (ja ? window.MDT_PRON.ja(txt, L) : window.MDT_PRON.zh(txt, L)); return r ? r.txt : ''; };
+      out.svPTones = (P.tones || []).map(t => ({ m: t.m, n: t.n, c: t.c, d: t.d, ex: t.ex, say: say(t.ex) }));
+      out.svPRules = P.rules || []; out.svPJaRules = P.jaRules || [];
+      out.svPZh = (P.zh || []).map(r => ({ l: r.l, how: L === 'en' ? r.en : r.fr, ex: r.ex, say: say(r.ex) }));
+      out.svPJa = (P.ja || []).map(r => ({ l: r.l, how: L === 'en' ? r.en : r.fr, ex: r.ex, say: say(r.ex, true) }));
+      out.svPLangTxt = L === 'en' ? 'Les lectures sont écrites pour un anglophone (site en anglais).' : 'Les lectures sont écrites « à la française » ; en anglais, le site les écrit pour un anglophone.';
+      this.pronNoTr([].concat(out.svPTones.map(x => x.say), out.svPZh.map(x => x.say), out.svPJa.map(x => x.say), out.svPZh.map(x => x.ex), out.svPJa.map(x => x.ex), out.svPZh.map(x => x.l), out.svPJa.map(x => x.l)));
     }
     if (tab === 'def') out.svDef = S.defects.map(d => ({ t: d.t, i: d.i, sign: d.sign, cause: d.cause, fix: d.fix }));
     if (tab === 'roue') {
@@ -8100,7 +8325,7 @@ class Component extends DCLogic {
     this.setState(st => ({ view: 'log', editLogId: l.id, logBack: st.view, logMsg: '', lfTmMin: null, lfPicking: false, lfOwner: null, lotQ: '', lf: { infList: Array.isArray(l.infusions) && l.infusions.length ? l.infusions.map(i => Object.assign({}, i)) : null, nez: l.nez || '', photos: this.logPhotos(l), photo: '', hasStart: !!l.startTs, fin: l.endTs ? (d => String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'))(new Date(l.endTs)) : '', lotId: l.lotId, gearIds: this.logGears(l).map(g => g.id), gearId: '', with: (l.with || []).slice(), date: l.date || '', heure: l.heure || '', note: this.logNoteOf(l, this.me()) || '', noteMine: this.norm(l.author || '') !== this.norm(this.me() || ''), infusion: l.infusion || '', temps: l.temps || '', temperature: /^\d+([.,]\d+)?$/.test(String(l.temperature || '').trim()) ? this.tempShow(l.temperature) : (l.temperature || ''), qty: /^\d+([.,]\d+)?$/.test(String(l.qty || '').trim()) && this.units().m === 'oz' ? this.massShow(l.qty) : (l.qty || ''), technique: l.technique || '', repas: l.repas || '', avis: l.avis || '' } }));
   }
 
-  logCard(l, coll, me) { const o = coll.find(x => x.id === l.lotId) || {}; const sn = this.logShownNote(l); const isNum = /^\d+([.,]\d+)?$/.test(String(sn.note || '')); return { ...this.joinInfo(l, me), photo: (this.logPhotos(l)[0] || {}).u || '', openDetail: () => this.openLogDetail(l.id), share: () => this.shareLink('log', l.id, 'Dégustation : ' + (o.nom || o.the || 'thé'), this.shareLogMsg(l)), nameOpen: this.stop(() => { if (o.prodId) this.openProd(o.prodId); }), openCat: () => this.openCatTea(o.the), canEdit: this.norm(l.author || '') === this.norm(me), canEditL: this.canEditLog(l, me), editLog: () => this.startEditLog(l), openP: () => { if (o.prodId) this.openProd(o.prodId); }, ...this.expFlags('l:' + l.id), marque: this.shopTxt(o.marque, o.ville) || '—', canDel: this.norm(l.author || '') === this.norm(me) || this.isMod(me), remove: () => { if (!window.confirm('Supprimer cette dégustation ?')) return; const a = this.getAdds(); this.setAdds(Object.assign({}, a, { logs: a.logs.filter(x => x.id !== l.id) })); }, author: (l.author || this.opts().users[0]) + ((l.with || []).length ? ' avec ' + l.with.join(' & ') : ''), note: sn.note || '—', noteWho: sn.who ? '🫖 ' + sn.who + (sn.diff ? ' · ⚡ Désaccord' : '') : '', noteSub: isNum ? '/ 20' : '', name: o.nom || o.the || 'Sachet supprimé', the: [o.nom && o.the !== o.nom ? o.the : '', o.variante].filter(Boolean).join(' · '), code: o.code || '—', when: [this.fmtDate(l.date), l.heure ? 'à ' + l.heure : ''].filter(Boolean).join(' '), avis: l.avis || '', gearLinks: this.logGearLinks(l, me), hasGear: this.logGears(l).length > 0, ...this.noteColors(sn.note.replace(',', '.')), detailLine: [['⏳', l.live ? 'séance en cours' : ''], ['🫖', this.logGearRest(l)], ['⏱', l.temps], ['🌡', this.logTempTxt(l.temperature)], ['⚖️', this.logQtyTxt(l.qty, o.prixMode === 'unite')], ['🌀', l.technique], ['🕒', l.repas]].filter(x => x[1] && !/^\s*[x-]\s*$/i.test(String(x[1]))).map(x => x[0] + ' ' + x[1]).join('  ·  '), details: [['Matériel', this.logGearRest(l)], ['Temps', l.temps], ['Température', this.logTempTxt(l.temperature)], ['Quantité', this.logQtyTxt(l.qty, o.prixMode === 'unite')], ['Technique', l.technique], ['Moment', l.repas]].filter(x => x[1]).map(x => ({ k: x[0], v: x[1] })) }; }
+  logCard(l, coll, me) { const o = coll.find(x => x.id === l.lotId) || {}; const sn = this.logShownNote(l); const isNum = /^\d+([.,]\d+)?$/.test(String(sn.note || '')); return { ...this.joinInfo(l, me), photo: (this.logPhotos(l)[0] || {}).u || '', openDetail: () => this.openLogDetail(l.id), share: () => this.shareLink('log', l.id, 'Dégustation : ' + (o.nom || o.the || 'thé'), this.shareLogMsg(l)), nameOpen: this.stop(() => { if (o.prodId) this.openProd(o.prodId); }), openCat: () => this.openCatTea(o.the), canEdit: this.norm(l.author || '') === this.norm(me), canEditL: this.canEditLog(l, me), editLog: () => this.startEditLog(l), openP: () => { if (o.prodId) this.openProd(o.prodId); }, ...this.expFlags('l:' + l.id), marque: this.shopTxt(o.marque, o.ville) || '—', canDel: this.norm(l.author || '') === this.norm(me) || this.isMod(me), remove: () => { if (!window.confirm('Supprimer cette dégustation ?')) return; const a = this.getAdds(); this.setAdds(Object.assign({}, a, { logs: a.logs.filter(x => x.id !== l.id) })); }, author: (l.author || this.opts().users[0]) + ((l.with || []).length ? ' avec ' + l.with.join(' & ') : ''), note: sn.note || '—', noteWho: sn.who ? '🫖 ' + sn.who + (sn.diff ? ' · ⚡ Désaccord' : '') : '', noteSub: isNum ? '/ 20' : '', name: o.nom || o.the || 'Sachet supprimé', the: [o.nom && o.the !== o.nom ? o.the : '', o.variante].filter(Boolean).join(' · '), code: o.code || '—', when: [this.fmtDate(l.date), l.heure ? 'à ' + l.heure : ''].filter(Boolean).join(' '), avis: l.avis || '', gearLinks: this.logGearLinks(l, me), hasGear: this.logGears(l).length > 0, ...this.noteColors(sn.note.replace(',', '.')), detailLine: [['⏳', l.live ? 'séance en cours' : ''], ['🫖', this.logGearRest(l)], ['⏱', l.temps], ['🌡', this.logTempTxt(l.temperature)], ['⚖️', this.logQtyTxt(l.qty, o.prixMode === 'unite')], ['🌀', this.techParts(l.technique, true).join(' + ')], ['🕒', l.repas]].filter(x => x[1] && !/^\s*[x-]\s*$/i.test(String(x[1]))).map(x => x[0] + ' ' + x[1]).join('  ·  '), details: [['Matériel', this.logGearRest(l)], ['Temps', l.temps], ['Température', this.logTempTxt(l.temperature)], ['Quantité', this.logQtyTxt(l.qty, o.prixMode === 'unite')], ['Technique', this.techParts(l.technique, true).join(' + ')], ['Moment', l.repas]].filter(x => x[1]).map(x => ({ k: x[0], v: x[1] })) }; }
 
   calView(me) {
     const a = this.getAdds(); const days = {};
@@ -8136,10 +8361,10 @@ class Component extends DCLogic {
     const count = arr => { const c = {}; arr.forEach(x => { if (x) c[x] = (c[x] || 0) + 1; }); return Object.entries(c).sort((x, y) => y[1] - x[1]); };
     const sacOf = l => coll.find(x => x.id === l.lotId);
     const grams = coll.filter(o => o.prixMode !== 'unite').map(o => this.num(o.quantite) || 0).reduce((t, n) => t + n, 0);
-    const usedG = logs.filter(l => { const o = sacOf(l); return o && o.prixMode !== 'unite'; }).map(l => this.qtyNum(l.qty) || 0).reduce((t, n) => t + n, 0);
+    const usedG = logs.filter(l => { const o = sacOf(l); return o && o.prixMode !== 'unite'; }).map(l => this.logAmt(l, sacOf(l))).reduce((t, n) => t + n, 0);
     const spent = coll.map(o => this.num(o.prixPaye) || 0).reduce((t, n) => t + n, 0);
     const per100 = coll.filter(o => o.prixMode !== 'unite' && this.num(o.prixPaye) && this.num(o.quantite)).map(o => this.num(o.prixPaye) / this.num(o.quantite) * 100);
-    const costs = logs.map(l => { const o = sacOf(l); const p = this.num(o.prixPaye), q = this.num(o.quantite), u = this.qtyNum(l.qty); return p && q && u ? p / q * u : null; }).filter(x => x != null);
+    const costs = logs.map(l => { const o = sacOf(l); const p = this.num(o.prixPaye), q = this.num(o.quantite), u = this.logAmt(l, o); return p && q && u ? p / q * u : null; }).filter(x => x != null);
     const users = this.opts().users.filter(Boolean);
     const days = Array.from(new Set(logs.map(l => l.date).filter(Boolean))).sort();
     let best = 0, cur = 0, prev = null;
@@ -8173,8 +8398,8 @@ class Component extends DCLogic {
     const val = a.prods.map(pr => { const all = coll.filter(o => o.prodId === pr.id); const sacs = all.filter(o => o.prixMode !== 'unite' && this.num(o.prixPaye) && this.num(o.quantite)); const ids = all.map(o => o.id); const n = avg(logs.filter(l => ids.indexOf(l.lotId) >= 0).map(noteOf).filter(x => x != null)); const pr100 = avg(sacs.map(o => this.num(o.prixPaye) / this.num(o.quantite) * 100)); return n != null && pr100 ? [pr.nom || pr.the, n / pr100, n, pr100] : null; }).filter(Boolean).sort((x, y) => y[1] - x[1]).slice(0, 6);
     const value = bars(val.map(x => [x[0] + ' · ' + f1(x[2]) + '/20 · ' + eur(x[3]), x[1]]), p => f1(p[1]) + ' pt/€');
     const low = coll.map(o => [o, this.remainFor(o)]).filter(x => x[1]).sort((x, y) => x[1].pct - y[1].pct).slice(0, 6).map(x => ({ label: (x[0].nom || x[0].the) + ' (' + x[0].owner + ')', pct: Math.max(2, x[1].pct), txt: x[1].pct + ' % · ' + f1(x[1].left) + ' ' + x[1].unit }));
-    const rituals = bars(count([].concat(...logs.map(l => String(l.technique || '').split('+').map(t => t.trim())))).slice(0, 8));
-    const countries = bars(count(coll.map(o => { const k = this.famOf(o.the); const t = k ? this.listFor(k, true).find(x => this.norm(x.name) === this.norm(o.the)) : null; return t ? (t.pays || String(t.origin || '').split(',').pop().trim()) : ''; })));
+    const rituals = bars(count([].concat(...logs.map(l => this.techParts(l.technique)))).slice(0, 8));
+    const countries = bars(count([].concat(...coll.map(o => this.paysList(o.the)))));
     const facts = [];
     const mine = mem.find(x => x[0] === me);
     if (mine) facts.push('Vous avez participé à ' + mine[1] + ' dégustation' + (mine[1] > 1 ? 's' : '') + (mine[2] != null ? ', avec une note moyenne de ' + f1(mine[2]) + '/20.' : '.'));
@@ -8314,8 +8539,8 @@ class Component extends DCLogic {
     const key = st.key || (which === 'dSort' ? 'last' : 'alpha');
     const dir = st.dir || (key === 'alpha' ? 'asc' : 'desc');
     const open = this.state.sortOpen === which;
-    const labels = { price: 'Prix', last: 'Dernière dégustation', count: 'Nombre de dégustations', alpha: 'Ordre alphabétique', note: 'Note' };
-    const dirLabel = k => k === 'alpha' ? (dir === 'asc' ? 'A → Z' : 'Z → A') : k === 'last' ? (dir === 'asc' ? 'plus ancienne d’abord' : 'plus récente d’abord') : (dir === 'asc' ? 'croissant' : 'décroissant');
+    const labels = { price: 'Prix', last: 'Dernière dégustation', count: 'Nombre de dégustations', alpha: 'Ordre alphabétique', note: 'Note', added: 'Date d’ajout' };
+    const dirLabel = k => k === 'alpha' ? (dir === 'asc' ? 'A → Z' : 'Z → A') : k === 'last' ? (dir === 'asc' ? 'plus ancienne d’abord' : 'plus récente d’abord') : k === 'added' ? (dir === 'asc' ? 'plus ancien d’abord' : 'plus récent d’abord') : (dir === 'asc' ? 'croissant' : 'décroissant');
     const famF = this.state.famF || [];
     return { open: open, closed: !open, label: labels[key] + ' · ' + dirLabel(key) + (famF.length ? ' · ' + (famF.length === 1 ? this.families[famF[0]].name : famF.length + ' familles') : ''),
       fams: Object.keys(this.families).map(k => ({ name: this.families[k].name, color: this.families[k].color, on: famF.indexOf(k) >= 0, off: famF.indexOf(k) < 0,
@@ -8328,7 +8553,7 @@ class Component extends DCLogic {
       close: () => this.setState({ sortOpen: null }),
       flip: () => this.setState({ [which]: { key: key, dir: dir === 'asc' ? 'desc' : 'asc' } }),
       dirTxt: '⇅ Inverser l’ordre (' + (dir === 'asc' ? 'croissant' : 'décroissant') + ' actuellement)',
-      opts: ['price', 'last', 'count', 'alpha', 'note'].map(k => ({ name: labels[k], on: k === key, off: k !== key, pick: () => this.setState({ sortOpen: null, [which]: { key: k, dir: k === 'alpha' ? 'asc' : 'desc' } }) })) };
+      opts: ['price', 'last', 'count', 'alpha', 'note'].concat(which === 'dSort' ? [] : ['added']).map(k => ({ name: labels[k], on: k === key, off: k !== key, pick: () => this.setState({ sortOpen: null, [which]: { key: k, dir: k === 'alpha' ? 'asc' : 'desc' } }) })) };
   }
 
   openProd(pid) { this.setState(s => ({ view: 'prod', prodId: pid, prodBack: s.view === 'prod' ? s.prodBack : s.view, lexp: null })); }
@@ -8532,7 +8757,7 @@ class Component extends DCLogic {
       hasAdjust: !!o.adjust
     };
     const sk = (() => { const ls = this.logsFor(o.id); const st2 = this.statsFor(o.id); const p = this.num(o.prixPaye), q = this.num(o.quantite);
-      return { alpha: o.nom || o.the, price: p && q ? (o.prixMode === 'unite' ? p / q : p / q * 100) : null, last: ls.map(l => String(l.date || '') + String(l.heure || '')).sort().pop() || null, count: ls.length, note: st2.avg }; })();
+      return { alpha: o.nom || o.the, price: p && q ? (o.prixMode === 'unite' ? p / q : p / q * 100) : null, last: ls.map(l => String(l.date || '') + String(l.heure || '')).sort().pop() || null, count: ls.length, note: st2.avg, added: this.addedTs(o) }; })();
     const cityOne = String(o.ville || '').trim();
     return { showOwner: !this.isGuest(), cities: cityOne ? [{ c: cityOne }] : [], hasCities: !!cityOne, _k: sk, ...give, ...shareCtl, ...adjustCtl, ...this.expFlags('s:' + o.id), remainShort: rm ? 'reste ' + (Math.round(rm.left * 10) / 10).toString().replace('.', ',') + ' ' + rm.unit : '', hasRemain: !!rm, remainTxt: rm ? (portions.length ? o.owner + ' : ' + rm.txt.replace('Reste', 'reste') : rm.txt) : '', remainPct: rm ? rm.pct : 0, remainLow: !!rm && rm.pct <= 20, photos: photos, anyPhoto: photos.length > 0, id: o.id, code: o.code, owner: o.owner, mine: o.owner === me,
       name: o.nom || o.the, the: o.the, variante: o.variante, marque: this.shopTxt(o.marque, o.ville) || '—', boutique: o.boutique || '—', prodCode: o.prodCode, tags: o.tags || [],
@@ -8541,7 +8766,7 @@ class Component extends DCLogic {
       subLine: [this.shopTxt(o.marque, o.ville), this.formatTxt(o), o.owner && !this.isGuest() ? (o.owner === me ? 'à moi' : 'à ' + o.owner) : ''].filter(Boolean).join(' · '),
       avgNum: st.avg != null ? st.avg.toFixed(1).replace('.', ',') : '—', avgColor: st.avg != null ? this.noteColors(String(Math.round(st.avg * 10) / 10)).noteBg : 'var(--color-text)',
       scoreSub: st.n ? '/20 · ' + st.n + (st.n > 1 ? ' dégustations' : ' dégustation') : 'pas encore dégusté',
-      remainNice: rm ? '≈ ' + (Math.round(rm.left * 10) / 10).toString().replace('.', ',') + ' ' + rm.unit + ' restant' + (rm.left > 1 ? 's' : '') + (this.num(o.quantite) ? ' sur ' + String(o.quantite).replace('.', ',') + ' ' + rm.unit : '') : '',
+      remainNice: rm ? '≈ ' + (Math.round(rm.left * 10) / 10).toString().replace('.', ',') + ' ' + rm.unit + ' restant' + (rm.left > 1 ? 's' : '') + (this.num(o.quantite) ? ' sur ' + String(o.quantite).replace('.', ',') + ' ' + rm.unit : '') + (rm.uNote || '') : '',
       logsLbl: (open ? 'Masquer les dégustations ▴' : 'Voir ' + (st.n > 1 || this.logsFor(o.id).length > 1 ? 'les ' + this.logsFor(o.id).length + ' dégustations' : 'la dégustation') + ' ▾'),
       menuOpen: this.state.sacMenu === o.id, menuToggle: () => this.setState(s0 => ({ sacMenu: s0.sacMenu === o.id ? null : o.id })),
       menuShare: () => { this.setState({ sacMenu: null }); if (shareCtl.shareToggle) shareCtl.shareToggle(); },
@@ -8790,9 +9015,45 @@ class Component extends DCLogic {
   ];
 
   techList = [
-    { code: '*', label: 'Préchauffe de la vaisselle' }, { code: 'RV', label: 'Réveil des feuilles' }, { code: 'RC', label: 'Réchauffe des feuilles' },
+    { code: '*', label: 'Préchauffe de la vaisselle' }, { code: 'RV', label: 'Réveil des feuilles' }, { code: 'RC', label: 'Rinçage' },
     { code: 'KRD', label: 'Koridashi (sur glaçons)' }, { code: 'VC', label: 'Versage sur le côté' }, { code: 'x', label: 'Rien de spécial' }
   ];
+
+  // Pays d'origine d'un thé de l'encyclopédie, propres (« Taïwan / Chine » → deux pays ; doublons d'écriture fusionnés)
+  paysClean(p) {
+    let t = String(p || '').replace(/[\u200b-\u200d\ufeff\u00a0]/g, ' ').replace(/\s+/g, ' ').replace(/^[\s(]+|[\s).]+$/g, '').trim();
+    if (!t || /^[—–?x\/-]+$/i.test(t)) return '';
+    const A = { 'taiwan': 'Taïwan', 'china': 'Chine', 'chine': 'Chine', 'japan': 'Japon', 'japon': 'Japon', 'malaysia': 'Malaisie', 'malaisie': 'Malaisie', 'inde': 'Inde', 'india': 'Inde', 'coree du sud': 'Corée du Sud', 'coree': 'Corée du Sud', 'perou': 'Pérou', 'peru': 'Pérou', 'vietnam': 'Viêt Nam', 'viet nam': 'Viêt Nam', 'sri lanka': 'Sri Lanka', 'ceylan': 'Sri Lanka', 'nepal': 'Népal', 'bresil': 'Brésil', 'maurice': 'Maurice', 'ile maurice': 'Maurice', 'indonesie': 'Indonésie', 'afrique du sud': 'Afrique du Sud' };
+    const k = this.norm(t); return A[k] || t.charAt(0).toUpperCase() + t.slice(1);
+  }
+  paysList(the) {
+    const k = this.famOf(the); const t = k ? this.listFor(k, true).find(x => this.norm(x.name) === this.norm(the)) : null; if (!t) return [];
+    const raw = t.pays || String(t.origin || '').split(',').pop();
+    return Array.from(new Set(String(raw || '').split(/\s*(?:\/|\bou\b|&|\bet\b)\s*/i).map(x => this.paysClean(x)).filter(Boolean)));
+  }
+
+  // distance (km) et direction entre deux points (lat/lon en degrés)
+  geoKm(a1, o1, a2, o2) { const R = 6371, r = Math.PI / 180; const dA = (a2 - a1) * r, dO = (o2 - o1) * r; const h = Math.sin(dA / 2) ** 2 + Math.cos(a1 * r) * Math.cos(a2 * r) * Math.sin(dO / 2) ** 2; return 2 * R * Math.asin(Math.min(1, Math.sqrt(h))); }
+  geoArrow(a1, o1, a2, o2) { const r = Math.PI / 180; const y = Math.sin((o2 - o1) * r) * Math.cos(a2 * r), x = Math.cos(a1 * r) * Math.sin(a2 * r) - Math.sin(a1 * r) * Math.cos(a2 * r) * Math.cos((o2 - o1) * r);
+    const b = (Math.atan2(y, x) / r + 360) % 360; return ['⬆️', '↗️', '➡️', '↘️', '⬇️', '↙️', '⬅️', '↖️'][Math.round(b / 45) % 8]; }
+  geoDistTxt(d) { const n = d >= 100 ? Math.round(d / 10) * 10 : Math.round(d); return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' km'; }
+
+  // Techniques d'infusion : anciens codes (*, RV, RC15, RC*…) et nouveaux noms (Rinçage, Réveil…) ramenés aux mêmes noms
+  techParts(str, withTime) {
+    const LEG = { '*': 'Préchauffage', 'RV': 'Réveil', 'RC': 'Rinçage', 'KRD': 'Koridashi', 'VC': 'Versage sur le côté' };
+    const SHORT = { 'prechauffe de la vaisselle': 'Préchauffage', 'prechauffage': 'Préchauffage', 'reveil des feuilles': 'Réveil', 'reveil': 'Réveil', 'rincage': 'Rinçage', 'rincage des feuilles': 'Rinçage', 'koridashi (sur glacons)': 'Koridashi', 'koridashi': 'Koridashi', 'versage sur le cote': 'Versage sur le côté' };
+    const techs = this.opts().techs || []; const out = [];
+    const add = n => { if (n && out.indexOf(n) < 0) out.push(n); };
+    String(str || '').split(/[+,]/).map(x => x.trim()).filter(x => x && !/^[x\/-]$/i.test(x)).forEach(raw => {
+      let t = raw; if (t !== '*' && /\*$/.test(t)) { add('Préchauffage'); t = t.replace(/\*+$/, '').trim(); }
+      if (!t) return;
+      const m = /^(.*?)\s*(\d+)\s*(s|sec)?$/i.exec(t); const base = (m && m[1] ? m[1] : t).trim(); const sec = m && m[1] ? m[2] : '';
+      const up = base.toUpperCase(); let name = LEG[up] || SHORT[this.norm(base)];
+      if (!name) { const T = techs.find(z => String(z.code).toUpperCase() === up || this.norm(z.label) === this.norm(base)); name = T ? (LEG[String(T.code).toUpperCase()] || SHORT[this.norm(T.label)] || T.label || T.code) : base; }
+      add(withTime && sec ? name + ' ' + sec + ' s' : name);
+    });
+    return out;
+  }
 
   listFor(k, raw) { return this.memo('listFor', k + '|' + (raw ? 1 : 0) + '|' + (raw ? '' : this.me()), () => this._listFor(k, raw)).slice(); }
   _listFor(k, raw) {
@@ -9350,13 +9611,14 @@ class Component extends DCLogic {
           hasUnread: nf.unread > 0, readAll: () => this.markRead(me, nf.items.filter(x => x.unread).map(x => x.key)),
           notifs: NL, dashNotifs: NL.filter(x => x.unread).slice(0, 3), dashNoNotif: !NL.some(x => x.unread) };
       })(),
-      _noTr: (window.mdtNoTr = this.opts().users.slice()),
+      _noTr: (window.mdtNoTr = this.opts().users.slice().concat(Array.from(this._pronNT || []))),
       langFlag: window.mdtLang === 'en' ? 'flag-gb.svg' : 'flag-fr.svg', langTitle: window.mdtLang === 'en' ? 'English · cliquer pour repasser en français' : 'Français · switch to English (automatic translation)',
       toggleLang: () => window.mdtSetLang && window.mdtSetLang(window.mdtLang === 'en' ? 'fr' : 'en'),
       meSalon: (this.salonOf(me) || {}).name || '', meSalonC: this.salonColor(this.salonOf(me)),
       meBadge: me ? this.badgeOf(me) : '', meBadgeEmoji: me ? (this.badgeOf(me).split(' ')[0] || '') : '',
       friendBadge: (() => { const n = ((this.getAdds().options || {}).friends || []).filter(f => f.status === 'pending' && f.to === me).length; const m = n; return m ? ' (' + m + ')' : ''; })(),
       isTdl: v === 'tdl', td: v === 'tdl' ? this.tdlView(me) : {}, openTdl: () => this.setState({ view: 'tdl', menuOpen: false }),
+      isGeo: v === 'geo', geo: v === 'geo' ? this.geoView(me) : {}, gmGeo: () => this.setState({ view: 'geo' }), gmGeoSt: v === 'games' ? this.geoStatus(me) : '',
       isGames: v === 'games', openGames: () => this.setState({ view: 'games', menuOpen: false }),
       gmTdl: v === 'games' ? [['mine', '🍵', 'Mes thés'], ['salon', '🏮', 'Mon salon'], ['ency', '📖', 'Encyclopédie']].map(x => { const st = this.tdlStatus(x[0]); return { icon: x[1], label: x[2], st: st.txt, done: st.done, bg: st.done ? 'var(--color-bg)' : 'var(--color-accent-100)', go: () => { this.setState({ view: 'tdl', tdlSrc: x[0] }); this.tdlLoad(x[0]); } }; }) : [],
       gmGuess: () => this.setState({ view: 'guess', gsId: null, gsSetup: null }),
@@ -9635,7 +9897,7 @@ class Component extends DCLogic {
             nameOpen: this.stop(() => this.openProd(pid)), catOpen: this.stop(() => this.openCatTea(o.the)),
             sachets: sacs.map(x => this.sachetView(x, me)),
             _k: (() => { const ids = allSacs.map(x => x.id); const ls = this.getAdds().logs.filter(l => ids.indexOf(l.lotId) >= 0); const pr = allSacs.filter(x => x.prixMode !== 'unite' && this.num(x.prixPaye) && this.num(x.quantite)).map(x => this.num(x.prixPaye) / this.num(x.quantite) * 100);
-              return { alpha: o.nom || o.the, price: pr.length ? pr.reduce((t, n) => t + n, 0) / pr.length : null, last: ls.map(l => String(l.date || '') + String(l.heure || '')).sort().pop() || null, count: ls.length, note: st.avg }; })() };
+              return { alpha: o.nom || o.the, price: pr.length ? pr.reduce((t, n) => t + n, 0) / pr.length : null, last: ls.map(l => String(l.date || '') + String(l.heure || '')).sort().pop() || null, count: ls.length, note: st.avg, added: this.idTs(pid) || Math.max(0, ...allSacs.map(x => this.addedTs(x))) || null }; })() };
         });
       })(), x => x._k, 'tSort'),
       openPacks: () => this.setState({ view: 'packs' }),
@@ -9800,8 +10062,12 @@ class Component extends DCLogic {
         const o = coll.find(x => x.id === l.lotId);
         this.setState({ lotQ: '', lfOwner: null, lfPicking: false, lfTmMin: null, logMsg: 'Dégustation de ' + me + ' enregistrée' + (o ? ' pour ' + o.the : '') + '.', lf: { lotId: '', with: [], date: mdtToday(), heure: '', note: '', infusion: l.infusion, temps: '', temperature: '', qty: '', technique: '', repas: '', avis: '' } });
       },
-      hasRecent: this.getAdds().logs.length > 0,
-      recentLogs: this.getAdds().logs.filter(l => this.logVisible(l, guest ? null : me)).slice().sort((x, y) => (String(y.date) + String(y.heure || '')).localeCompare(String(x.date) + String(x.heure || ''))).slice(0, 8).map(l => this.logCard(l, coll, me)),
+      ...(() => { // en dégustant un thé : ses 5 dégustations précédentes (tous sachets de ce thé) ; sinon les dernières de la maison
+        const lf = this.state.lf || {}; const sa = lf.lotId ? coll.find(x => x.id === lf.lotId) : null;
+        const ids = sa ? coll.filter(x => x.id === sa.id || (sa.prodId && x.prodId === sa.prodId)).map(x => x.id) : null;
+        const byDate = (x, y) => (String(y.date) + String(y.heure || '')).localeCompare(String(x.date) + String(x.heure || '')) || this.logTs(y) - this.logTs(x);
+        const L = this.getAdds().logs.filter(l => this.logVisible(l, guest ? null : me) && (!ids || (ids.indexOf(l.lotId) >= 0 && l.id !== this.state.editLogId))).slice().sort(byDate).slice(0, ids ? 5 : 8);
+        return { hasRecent: L.length > 0, recentLogs: L.map(l => this.logCard(l, coll, me)), recentTitle: ids ? 'Les ' + (L.length > 1 ? L.length + ' ' : '') + 'dégustation' + (L.length > 1 ? 's' : '') + ' précédente' + (L.length > 1 ? 's' : '') + ' de « ' + (sa.nom || sa.the || 'ce thé') + ' »' : 'Dernières dégustations' }; })(),
       tabTea: () => this.setState({ addTab: 'tea', addMsg: '' }),
       tabLot: () => this.setState({ addTab: 'lot', addMsg: '' }),
       never: false,

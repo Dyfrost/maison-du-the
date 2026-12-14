@@ -14,6 +14,7 @@ Site de collection de thés partagée (Raph, Maël…). Réponses en français, 
 - Toujours écrire `<sc-raw-select>` au lieu de `<select>` (Safari iOS). `</script>` dans le gabarit doit être échappé.
 - `version.js` : `MAJEUR.MINEUR.CORRECTIF` — correctif pour une petite modif, mineur (2.20…) pour une nouvelle fonctionnalité, majeur seulement pour une très grosse mise à jour.
 - `supabase-config.js` : URL/clé publique + mentions légales (`MDT_LEGAL`, éditeurs en tableau).
+- `prononciation.js` : lecture approchée pinyin/rōmaji en syllabes FR/EN (encyclopédie, guide de prononciation). `thes.csv` : catalogue de l’encyclopédie (lat/lon, province ; `pays2/lat2/lon2` pour un thé produit dans deux pays). `vendor/tea-regions.json` : contour de l’Assam pour la carte.
 - `image-slot.js` (images du site, enregistrées dans `options.siteImages`), `crop.js` (recadrage), `sw.js` (notifications + cache des fichiers fixes).
 - Scripts SQL `supabase-*.sql` : à faire lancer par l’utilisateur dans le SQL Editor (bouton « Copier » dans Admin › Accueil › Santé de la base pour suivi, temps réel, ménage).
 

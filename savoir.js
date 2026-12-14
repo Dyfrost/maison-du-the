@@ -12,14 +12,14 @@ window.MDT_SAVOIR = {
     { t: 'Flétrissage', o: '萎凋 wěi diāo', c: 'fab', d: 'Les feuilles fraîchement cueillies reposent à l’air libre pour perdre une partie de leur eau et s’assouplir. Première étape de presque tous les thés ; pour le thé blanc, c’est quasiment la seule.', f: ['blanc'] },
     { t: 'Fixation', o: '杀青 shā qīng', c: 'fab', d: 'On chauffe la feuille (wok, tambour, vapeur) pour détruire les enzymes et stopper l’oxydation. C’est ce qui garde un thé vert… vert. Au Japon, la fixation se fait à la vapeur, d’où le goût plus végétal et iodé.', f: ['vert', 'jaune', 'sombre'] },
     { t: 'Roulage', o: '揉捻 róu niǎn', c: 'fab', d: 'On roule ou torsade la feuille pour briser ses cellules et libérer les sucs. La forme finale (aiguille, boule, torsade) se joue ici et influence la vitesse d’infusion.', f: ['vert', 'oolong', 'noir'] },
-    { t: 'Oxydation', o: '氧化', c: 'fab', d: 'Réaction des enzymes de la feuille avec l’air, comme une pomme coupée qui brunit. Nulle pour un thé vert, partielle pour un oolong (10 à 80 %), complète pour un thé noir. On parle souvent, à tort, de « fermentation ».', f: ['oolong', 'noir'] },
-    { t: 'Post-fermentation', o: '后发酵', c: 'fab', d: 'Vraie fermentation par des micro-organismes, après la fabrication. Elle donne les thés sombres (hei cha) : pu’er, liu bao, fu zhuan. Elle se poursuit lentement pendant le vieillissement.', f: ['sombre'] },
+    { t: 'Oxydation', o: '氧化 yǎng huà', c: 'fab', d: 'Réaction des enzymes de la feuille avec l’air, comme une pomme coupée qui brunit. Nulle pour un thé vert, partielle pour un oolong (10 à 80 %), complète pour un thé noir. On parle souvent, à tort, de « fermentation ».', f: ['oolong', 'noir'] },
+    { t: 'Post-fermentation', o: '后发酵 hòu fā jiào', c: 'fab', d: 'Vraie fermentation par des micro-organismes, après la fabrication. Elle donne les thés sombres (hei cha) : pu’er, liu bao, fu zhuan. Elle se poursuit lentement pendant le vieillissement.', f: ['sombre'] },
     { t: 'Wo dui', o: '渥堆 wò duī', c: 'fab', d: 'Fermentation accélérée en tas humides, inventée dans les années 1970 au Yunnan. C’est elle qui produit le pu’er shou en quelques semaines au lieu de plusieurs décennies.', f: ['sombre'] },
     { t: 'Étouffage', o: '闷黄 mèn huáng', c: 'fab', d: 'Étape propre au thé jaune : après la fixation, les feuilles encore chaudes sont enveloppées pour « jaunir » doucement. Elle adoucit le thé et lui donne ses notes de céréale.', f: ['jaune'] },
     { t: 'Torréfaction', o: '焙火 bèi huǒ', c: 'fab', d: 'Cuisson lente au charbon de bois ou au four, parfois répétée sur plusieurs semaines. Elle donne les notes grillées, de caramel et de fruits secs des oolongs de Wuyi ou de certains Tie Guan Yin.', f: ['oolong'] },
     { t: 'Mao cha', o: '毛茶 máo chá', c: 'fab', d: 'Thé « brut » : la feuille fabriquée mais pas encore triée, assemblée ou pressée. Pour le pu’er, c’est la matière première des galettes.', f: ['sombre'] },
     { t: 'Galette', o: '饼 bǐng', c: 'fab', d: 'Thé pressé en disque, le plus souvent de 357 g (sept galettes forment un « tong »). Forme classique du pu’er, pratique pour le vieillissement et le transport.', f: ['sombre'] },
-    { t: 'Ombrage', o: 'kabuse / ōishita', c: 'fab', d: 'Au Japon, on couvre les théiers quelques semaines avant la récolte. Moins de lumière = plus d’acides aminés (L-théanine) : c’est l’umami du gyokuro et du matcha.', f: ['vert'] },
+    { t: 'Ombrage', o: 'kabuse / ōishita', j: 1, c: 'fab', d: 'Au Japon, on couvre les théiers quelques semaines avant la récolte. Moins de lumière = plus d’acides aminés (L-théanine) : c’est l’umami du gyokuro et du matcha.', f: ['vert'] },
     { t: 'Orthodoxe / CTC', o: 'Crush, Tear, Curl', c: 'fab', d: 'Deux façons de fabriquer le thé noir. Orthodoxe : feuilles entières roulées, pour la dégustation. CTC : feuilles broyées en petits grains, pour les sachets et le thé au lait.', f: ['noir'] },
     // Dégustation
     { t: 'Cha qi', o: '茶气 chá qì', c: 'deg', d: 'L’« énergie » du thé : la sensation physique qu’il procure (chaleur dans le corps, détente, légère ivresse). Très citée pour les vieux pu’er et les thés d’arbres anciens.', f: [] },
@@ -30,7 +30,7 @@ window.MDT_SAVOIR = {
     { t: 'Feuilles infusées', o: '叶底 yè dǐ', c: 'deg', d: 'Les feuilles après infusion. Les déplier en dit long : bourgeons entiers ou brisés, oxydation régulière ou non, présence de tiges.', f: [] },
     { t: 'Fond de tasse', o: '杯底香 bēi dǐ xiāng', c: 'deg', d: 'Le parfum qui reste dans la tasse vide. Souvent plus sucré et plus profond que la liqueur elle-même : miel, caramel, fleurs.', f: [] },
     { t: 'Longueur', o: '余韵 yú yùn', c: 'deg', d: 'Le temps pendant lequel les arômes persistent en bouche après la gorgée. Plus elle est longue, plus le thé est jugé complexe.', f: [] },
-    { t: 'Umami', o: 'うま味', c: 'deg', d: 'La cinquième saveur, savoureuse, « de bouillon ». Très marquée dans les thés verts japonais ombragés (gyokuro, matcha).', f: ['vert'] },
+    { t: 'Umami', o: 'うま味', j: 1, c: 'deg', d: 'La cinquième saveur, savoureuse, « de bouillon ». Très marquée dans les thés verts japonais ombragés (gyokuro, matcha).', f: ['vert'] },
     { t: 'Yan yun', o: '岩韵 yán yùn', c: 'deg', d: 'La « rime de la roche » : caractère minéral et profond attribué aux thés des falaises de Wuyi.', f: ['oolong'] },
     { t: 'Muscat', o: 'muscatel', c: 'deg', d: 'Note de raisin muscat typique des Darjeeling de seconde récolte, due à de petits insectes qui piquent la feuille.', f: ['noir'] },
     // Préparation
@@ -41,10 +41,10 @@ window.MDT_SAVOIR = {
     { t: 'Gaiwan', o: '盖碗 gài wǎn', c: 'prep', d: 'Bol à couvercle avec soucoupe. Neutre (porcelaine), il convient à tous les thés et laisse bien sentir les feuilles.', f: [] },
     { t: 'Gongdao bei', o: '公道杯 gōng dào bēi', c: 'prep', d: 'La verseuse (« pichet d’équité ») : on y vide toute l’infusion pour que chaque tasse ait la même force.', f: [] },
     { t: 'Zisha', o: '紫砂 zǐ shā', c: 'prep', d: 'Argile de Yixing. Poreuse, elle « se culotte » avec le temps ; on réserve une théière à une seule famille de thé.', f: [] },
-    { t: 'Kyusu', o: '急須', c: 'prep', d: 'Théière japonaise à manche latéral, avec filtre fin pour les feuilles de sencha.', f: ['vert'] },
-    { t: 'Chasen', o: '茶筅', c: 'prep', d: 'Fouet en bambou pour battre le matcha en mousse fine, d’un mouvement rapide en « M ».', f: ['vert'] },
+    { t: 'Kyusu', o: '急須', j: 1, r: 'kyūsu', c: 'prep', d: 'Théière japonaise à manche latéral, avec filtre fin pour les feuilles de sencha.', f: ['vert'] },
+    { t: 'Chasen', o: '茶筅', j: 1, c: 'prep', d: 'Fouet en bambou pour battre le matcha en mousse fine, d’un mouvement rapide en « M ».', f: ['vert'] },
     // Thés & appellations
-    { t: 'Sheng / Shou', o: '生 / 熟', c: 'type', d: 'Pu’er « cru » (sheng) : vieilli naturellement, vif et souvent astringent jeune. Pu’er « mûr » (shou) : fermenté en wo dui, rond, terreux, prêt à boire.', f: ['sombre'] },
+    { t: 'Sheng / Shou', o: '生 shēng / 熟 shú', c: 'type', d: 'Pu’er « cru » (sheng) : vieilli naturellement, vif et souvent astringent jeune. Pu’er « mûr » (shou) : fermenté en wo dui, rond, terreux, prêt à boire.', f: ['sombre'] },
     { t: 'Hei cha', o: '黑茶 hēi chá', c: 'type', d: 'Littéralement « thé noir » en chinois : la famille des thés sombres post-fermentés (pu’er, liu bao, fu zhuan…). Ce que nous appelons thé noir se dit « thé rouge » (hong cha) en Chine.', f: ['sombre', 'noir'] },
     { t: 'Gushu', o: '古树 gǔ shù', c: 'type', d: 'Thé d’arbres anciens (souvent plus de 100 ans). Racines profondes, plus de complexité et de cha qi ; prix en conséquence.', f: ['sombre'] },
     { t: 'Ming qian', o: '明前 míng qián', c: 'type', d: 'Récolté avant la fête de Qingming (début avril). Les premiers bourgeons du printemps, les plus doux et les plus chers des thés verts chinois.', f: ['vert'] },
@@ -53,10 +53,62 @@ window.MDT_SAVOIR = {
     { t: 'Fu zhuan', o: '茯砖 fú zhuān', c: 'type', d: 'Brique de thé sombre du Hunan, où se développent volontairement des « fleurs dorées » (jin hua, un champignon) aux notes boisées et sucrées.', f: ['sombre'] },
     { t: 'Liu Bao', o: '六堡 liù bǎo', c: 'type', d: 'Thé sombre du Guangxi, souvent vieilli en paniers. Notes de bois, d’arec et de sous-bois.', f: ['sombre'] },
     { t: 'Lapsang souchong', o: '正山小种 zhèng shān xiǎo zhǒng', c: 'type', d: 'Thé noir des monts Wuyi, l’un des tout premiers. La version fumée au bois de pin est devenue célèbre en Europe.', f: ['noir'] },
-    { t: 'Hojicha', o: 'ほうじ茶', c: 'type', d: 'Thé vert japonais torréfié : peu de caféine, notes de noisette et de caramel.', f: ['vert'] },
-    { t: 'Genmaicha', o: '玄米茶', c: 'type', d: 'Thé vert japonais mélangé à du riz grillé (parfois soufflé). Goût de céréale grillée.', f: ['vert'] },
+    { t: 'Hojicha', o: 'ほうじ茶', j: 1, r: 'hōjicha', c: 'type', d: 'Thé vert japonais torréfié : peu de caféine, notes de noisette et de caramel.', f: ['vert'] },
+    { t: 'Genmaicha', o: '玄米茶', j: 1, c: 'type', d: 'Thé vert japonais mélangé à du riz grillé (parfois soufflé). Goût de céréale grillée.', f: ['vert'] },
     { t: 'First / second flush', o: '', c: 'type', d: 'Récoltes de Darjeeling : printemps (first flush, vif, floral, très clair) et début d’été (second flush, plus rond, muscaté).', f: ['noir'] }
   ],
+
+  // ---------------------------------------------------------------- Guide de prononciation
+  // (« fr » / « en » : lecture approchée pour un francophone / un anglophone ; les exemples sont prononcés par prononciation.js)
+  pron: {
+    tones: [
+      { m: 'ā', n: '1er ton', c: '#4f7a3d', d: 'Haut et plat, tenu sans bouger, comme une note chantée.', ex: 'shēng jīn', w: [3, 3] },
+      { m: 'á', n: '2e ton', c: '#3d6b8f', d: 'Montant, comme une question étonnée : « Ah ? ».', ex: 'chá', w: [1, 3] },
+      { m: 'ǎ', n: '3e ton', c: '#8a5a9e', d: 'Descend tout en bas puis remonte un peu. Dans une phrase, on le dit souvent juste grave.', ex: 'zǐ shā', w: [2, 0, 2] },
+      { m: 'à', n: '4e ton', c: '#a8432e', d: 'Tombant, sec et bref, comme un ordre : « Non ! ».', ex: 'qì', w: [3, 0] },
+      { m: 'a', n: 'Ton neutre', c: '#7d7468', d: 'Sans accent écrit : court et léger, sans mélodie (le « fu » de gōng fu).', ex: 'gōng fu', w: [1, 1] }
+    ],
+    rules: [
+      'Deux 3e tons de suite : le premier se dit au 2e ton. Shuǐ xiān (水仙) se prononce « shuí xiān ».',
+      '一 (yī, « un ») et 不 (bù, « ne… pas ») changent : yí et bú devant un 4e ton, yì devant les autres tons.',
+      'Le ton change le sens du mot : chá (2e ton) c’est le thé 茶, chà (4e ton) veut dire « mauvais ». Les noms de thé s’écrivent souvent sans les accents : on les retrouve dans l’encyclopédie.',
+      'L’accent tonique n’existe pas comme en anglais : chaque syllabe garde sa mélodie, la dernière d’un groupe est un peu plus appuyée.'
+    ],
+    zh: [
+      { l: 'q', fr: 'tch (soufflé)', en: 'ch (puffed)', ex: 'qì' },
+      { l: 'x', fr: 'ch doux, presque « si »', en: 'sh, soft, close to « s »', ex: 'xiāng' },
+      { l: 'j', fr: 'dj', en: 'j', ex: 'jīn' },
+      { l: 'zh', fr: 'dj, langue recourbée', en: 'j, tongue curled back', ex: 'zhuān' },
+      { l: 'ch', fr: 'tch, langue recourbée', en: 'ch, tongue curled back', ex: 'chá' },
+      { l: 'sh', fr: 'ch, langue recourbée', en: 'sh, tongue curled back', ex: 'shēng' },
+      { l: 'r', fr: 'entre le « j » de jour et le « r » anglais', en: 'like the English r, close to the s in pleasure', ex: 'ròu guì' },
+      { l: 'z', fr: 'dz', en: 'dz, like in adze', ex: 'zǐ' },
+      { l: 'c', fr: 'ts, comme dans « tsar »', en: 'ts, like in cats', ex: 'cóng' },
+      { l: 'h', fr: 'h raclé du fond de la gorge (jota espagnole)', en: 'throaty h, like Scottish loch', ex: 'hóng' },
+      { l: 'e', fr: 'eu', en: 'uh', ex: 'hēi' },
+      { l: 'u', fr: 'ou ; mais « u » après j, q, x et y', en: 'oo ; but « ew » after j, q, x and y', ex: 'jūn' },
+      { l: 'i', fr: '« eu » après z, c, s, zh, ch, sh, r ; « i » ailleurs', en: '« uh » after z, c, s ; « r » after zh, ch, sh, r', ex: 'shí' },
+      { l: 'ui', fr: 'oueï', en: 'way', ex: 'guì' },
+      { l: 'iu', fr: 'io', en: 'yoh', ex: 'liù' },
+      { l: 'ian', fr: 'iène', en: 'yen', ex: 'tiān' },
+      { l: 'an / en', fr: 'ane / eune (le n s’entend)', en: 'ahn / un', ex: 'dān' },
+      { l: 'ang / eng / ong', fr: 'ang / eung / ong (nasal, g muet)', en: 'ahng / ung / oong', ex: 'lóng jǐng' }
+    ],
+    ja: [
+      { l: 'a i u e o', fr: 'a, i, ou, é, o : toujours les mêmes, comme en italien', en: 'ah, ee, oo, eh, oh : always the same, like in Italian', ex: 'umami' },
+      { l: 'ō, ū (ou, oo)', fr: 'voyelle longue : on la tient deux fois plus longtemps', en: 'long vowel : held twice as long', ex: 'hōjicha' },
+      { l: 'u, i entre consonnes', fr: 'presque muets : « kukicha » ≈ « k’kitcha »', en: 'nearly silent : « kukicha » ≈ « k’keechah »', ex: 'kukicha' },
+      { l: 'r', fr: 'r battu, entre r, l et d', en: 'tapped, between r, l and d', ex: 'gyokuro' },
+      { l: 'ch / sh / j', fr: 'tch / ch / dj', en: 'ch / sh / j', ex: 'sencha' },
+      { l: 'g, s', fr: 'g toujours dur (gué), s toujours « ss »', en: 'g always hard, s never z', ex: 'genmaicha' },
+      { l: 'tt, tch, kk', fr: 'consonne double : petite pause avant', en: 'double consonant : short pause before', ex: 'matcha' },
+      { l: 'n final', fr: 'n à peine nasal', en: 'soft n', ex: 'sencha' }
+    ],
+    jaRules: [
+      'Pas d’accent tonique : toutes les syllabes ont à peu près la même durée. L’accent de hauteur existe, mais on peut l’ignorer pour se faire comprendre.',
+      'Les mots se coupent en syllabes simples : gyo-ku-ro, ma-t-cha, ho-u-ji-cha.'
+    ]
+  },
 
   // ---------------------------------------------------------------- Défauts
   defects: [

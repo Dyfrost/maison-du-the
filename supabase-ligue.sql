@@ -49,7 +49,7 @@ begin
     begin lt := now() at time zone coalesce(nullif(nf->>'tz', ''), 'Europe/Paris'); exception when others then lt := now() at time zone 'Europe/Paris'; end;
     hr := coalesce(nullif(nf->>'tdlHour', '')::int, 18);
     continue when extract(hour from lt)::int <> hr;
-    continue when exists (select 1 from public.mdt_tdl_scores t where t.nom = r.nom and t.day = lt::date);
+    continue when exists (select 1 from public.mdt_tdl_scores t where t.nom = r.nom and t.day = lt::date and t.src <> 'geo');
     perform public.mdt_notify(r.nom, 'tdl', '🧩 Theordle du jour', 'Le thé mystère du jour t’attend : sauras-tu le trouver ?',
                               public.mdt_site() || '#go=tdl', 'tdl:' || r.nom || ':' || to_char(lt, 'YYYY-MM-DD'));
   end loop;
@@ -74,3 +74,13 @@ begin
     select t.id, s.endpoint, s.p256dh, s.auth, t.title, t.body, t.url from taken t join public.mdt_push s on s.nom = t.nom;
 end $$;
 revoke all on function public.mdt_notif_run() from public, anon, authenticated;
+
+
+-- ---------- 🌍 Théogesseur (14/12/2026) : ses scores comptent aussi dans la ligue (src = 'geo', scope = '')
+-- 5 thés par jour, jusqu'à 100 points chacun ; dans la ligue : total / 50 → 0 à 10 points
+alter table public.mdt_tdl_scores drop constraint if exists mdt_tdl_scores_src_check;
+alter table public.mdt_tdl_scores add constraint mdt_tdl_scores_src_check check (src in ('salon', 'ency', 'geo'));
+alter table public.mdt_tdl_scores drop constraint if exists mdt_tdl_pts;
+alter table public.mdt_tdl_scores add constraint mdt_tdl_pts check (
+  case when src = 'geo' then pts between 0 and 10 and tries between 1 and 5
+       else pts = case when won then greatest(1, 9 - tries) else 0 end end);
