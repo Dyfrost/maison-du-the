@@ -5929,7 +5929,9 @@ class Component extends DCLogic {
   // le prix payé par un membre est-il visible par ce lecteur ?
   priceVisible(owner, viewer) { if (viewer === undefined) viewer = (!!this.state.cloud && !this.state.session) ? null : this.me(); return this.visAllows(this.prefsOf(owner).priceVis || 'public', owner, viewer); }
   logVisible(l, viewer) { return (viewer && this.inLog(l, viewer)) || this.contentVisible(l.author, viewer); }
-  setPrefs(patch) { const me = this.me(); const all = Object.assign({}, (this.getAdds().options || {}).profiles || {}); all[me] = Object.assign({}, all[me], { prefs: Object.assign({}, (all[me] || {}).prefs, patch) }); this.setOpt('profiles', all); }
+  setPrefs(patch) { const me = this.me();
+    if (this.v2 && this.state.session && !this._v2Synced) { this._prefQ = Object.assign({}, this._prefQ || {}, patch); return; }
+    const all = Object.assign({}, (this.getAdds().options || {}).profiles || {}); all[me] = Object.assign({}, all[me], { prefs: Object.assign({}, (all[me] || {}).prefs, patch) }); this.setOpt('profiles', all); }
   pushSupported() { return typeof window !== 'undefined' && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window; }
   pushIOSHint() { const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); const standalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches || navigator.standalone; return ios && !standalone; }
   async pushCheck() {
@@ -7207,7 +7209,7 @@ class Component extends DCLogic {
 
 
   getAdds() {
-    if (!this._adds) { try { this._adds = JSON.parse(localStorage.getItem('the-ajouts') || '{}'); } catch (e) { this._adds = {}; } }
+    if (!this._adds) { try { this._adds = JSON.parse(localStorage.getItem('the-ajouts') || '{}'); } catch (e) { this._adds = {}; } this._cacheLoaded = true; }
     const a = this._adds;
     a.gear = a.gear || []; a.teas = a.teas || []; a.owned = a.owned || []; a.decl = a.decl || []; a.over = a.over || {}; a.logs = a.logs || []; a.options = a.options || {}; a.prods = a.prods || []; a.sachets = a.sachets || [];
     a.owned.forEach((o, i) => { if (!o.id) o.id = 'a' + Date.now().toString(36) + i; });
@@ -7216,6 +7218,7 @@ class Component extends DCLogic {
 
   setAdds(a) {
     this._chg = (this._chg || 0) + 1;
+    if (this.v2 && !this._v2Synced && !this._v2Base) { try { this._v2Base = this.v2Snapshot(this.getAdds()); } catch (e) {} }
     // marques toujours en majuscules
     if (a && a.prods && a.prods.some(p => p.marque && p.marque !== this.upBrand(p.marque))) a = Object.assign({}, a, { prods: a.prods.map(p => p.marque && p.marque !== this.upBrand(p.marque) ? Object.assign({}, p, { marque: this.upBrand(p.marque) }) : p) });
     try {
@@ -7373,8 +7376,9 @@ class Component extends DCLogic {
       if (!full && !changed && this._adds) return;
       if (!full && perms) { this._v2Pulling = false; return this.pullV2(true); }
       const a = this.v2Assemble(this._v2Rows, this._members);
-      this._adds = a; this._v2Synced = this.v2Snapshot(a);
+      this._adds = a; this._v2Synced = this.v2Snapshot(a); this._v2Base = null;
       try { localStorage.setItem('the-ajouts', JSON.stringify(a)); } catch (e) {}
+      if (this._prefQ) { const q = this._prefQ; this._prefQ = null; setTimeout(() => this.setPrefs(q), 0); }
       if (!this._hashDone) { this._hashDone = true; try { this.applyHash(); } catch (e) { console.warn(e); } }
       this.setState({ syncAt: new Date(), syncErr: '' });
       this.loadAdminCounts();
@@ -7387,7 +7391,9 @@ class Component extends DCLogic {
     this._dirty = true; clearTimeout(this._pushT);
     const seq = this._seq = (this._seq || 0) + 1;
     this._pushT = setTimeout(async () => {
-      const next = this.v2Explode(this.getAdds()); const prev = this._v2Synced || new Map();
+      // avant le premier chargement depuis la base : comparer au cache du téléphone (sinon tout le cache, parfois ancien, était renvoyé et écrasait la base)
+      if (!this._v2Synced && !this._v2Base) { this._dirty = false; return; }
+      const next = this.v2Explode(this.getAdds()); const prev = this._v2Synced || this._v2Base;
       const ups = [], dels = [];
       next.forEach((r, k) => { const j = JSON.stringify([r.data, r.owner || null]); if (prev.get(k) !== j) ups.push(r); });
       prev.forEach((j, k) => { if (!next.has(k)) { const i = k.indexOf('/'); dels.push({ kind: k.slice(0, i), id: k.slice(i + 1) }); } });
