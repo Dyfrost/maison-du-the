@@ -201,7 +201,7 @@ function csvRows(txt) {
   const H = split(L[0]).map(x => x.trim()); return L.slice(1).map(l => { const c = split(l); const o = {}; H.forEach((h, i) => { o[h] = c[i] != null ? c[i] : ''; }); return o; });
 }
 async function loadSheetTeas() {
-  if (!window.XLSX) { try { const r = await fetch('thes.csv'); if (r.ok) applyRows(csvRows(await r.text())); } catch (e) {} return; }
+  if (!window.XLSX) { try { const r = await fetch('thes.csv?v=' + Date.now(), { cache: 'no-cache' }); if (r.ok) applyRows(csvRows(await r.text())); } catch (e) {} return; }
   const readCsv = (X, txt) => X.read(txt, { type: 'string', FS: (txt.split('\n')[0].split(';').length > txt.split('\n')[0].split(',').length) ? ';' : ',', raw: true });
   const X = window.XLSX;
   let rows = [];
@@ -210,7 +210,7 @@ async function loadSheetTeas() {
       const n = wb.SheetNames.find(s => /th/i.test(s)) || wb.SheetNames[0];
       rows = X.utils.sheet_to_json(wb.Sheets[n], { defval: '' }); } } catch (e) {}
   if (!rows.length) {
-    try { const r = await fetch('thes.csv');
+    try { const r = await fetch('thes.csv?v=' + Date.now(), { cache: 'no-cache' });
       if (r.ok) rows = X.utils.sheet_to_json(readCsv(X, await r.text()).Sheets.Sheet1, { defval: '' }); } catch (e) {}
   }
   applyRows(rows);

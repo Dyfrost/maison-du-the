@@ -4376,13 +4376,13 @@ class Component extends DCLogic {
     } catch (e) {}
     if (!teaRows.length) {
       try {
-        const r = await fetch('thes.csv');
+        const r = await fetch('thes.csv?v=' + (window.MDT_VERSION || Date.now()), { cache: 'no-cache' });
         if (r.ok) teaRows = X.utils.sheet_to_json(readCsv(X, await r.text()).Sheets.Sheet1, { defval: '' });
       } catch (e) {}
     }
     if (!ownRows.length) {
       try {
-        const r = await fetch('possedes.csv');
+        const r = await fetch('possedes.csv?v=' + (window.MDT_VERSION || Date.now()), { cache: 'no-cache' });
         if (r.ok) ownRows = X.utils.sheet_to_json(readCsv(X, await r.text()).Sheets.Sheet1, { defval: '' });
       } catch (e) {}
     }
@@ -4741,7 +4741,7 @@ class Component extends DCLogic {
     } catch (e) {}
     if (!rows.length) {
       try {
-        const r = await fetch('declinaisons.csv');
+        const r = await fetch('declinaisons.csv?v=' + (window.MDT_VERSION || Date.now()), { cache: 'no-cache' });
         if (r.ok) {
           const txt = await r.text();
           const head = txt.split('\n')[0];
