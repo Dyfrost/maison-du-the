@@ -2646,54 +2646,42 @@ window.mdtCsvX = (function () {
           </section>
         </sc-if>
         <sc-if value="{{ tabMrgOn }}" hint-placeholder-val="{{ false }}">
-          <section style="background: var(--color-surface); border-radius: 34px; padding: 28px; display: flex; flex-direction: column; gap: 14px;">
-            <div style="display: flex; flex-direction: column; gap: 4px;"><h2 style="font-size: 26px; margin: 0;">Fusionner des thés de l’encyclopédie</h2><p style="margin: 0; font-size: 14px; opacity: .7;">Quand un même thé existe sous deux noms (« Le Bai Mu Dan » et « Bai Mu Dan »), rattachez le doublon au bon nom : ses thés du commerce et ses variantes passent sur le thé gardé, puis le doublon disparaît de l’encyclopédie.</p></div>
-            <label style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .6;">Doublon à fusionner</span>
-              <sc-raw-select class="input" value="{{ mgSrc }}" data-val="{{ mgSrc }}" onChange="{{ setMgSrc }}" style="width: 100%; box-sizing: border-box;"><option value="">Choisir le thé en double…</option><sc-for list="{{ mgTeas }}" as="mt" hint-placeholder-count="3"><option value="{{ mt.key }}" label="{{ mt.label }}">{{ mt.label }}</option></sc-for></sc-raw-select></label>
-            <button onClick="{{ mgSwap }}" title="Inverser les deux sélections" style="align-self: center; cursor: pointer; border: none; border-radius: 999px; padding: 6px 16px; font-family: var(--font-body); font-size: 14px; background: var(--color-bg); color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-divider);">⇅ Inverser</button>
-            <label style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .6;">Le garder sous le nom de</span>
-              <sc-raw-select class="input" value="{{ mgTgt }}" data-val="{{ mgTgt }}" onChange="{{ setMgTgt }}" style="width: 100%; box-sizing: border-box;"><option value="">Choisir le thé à garder…</option><sc-for list="{{ mgTeas }}" as="mt" hint-placeholder-count="3"><option value="{{ mt.key }}" label="{{ mt.label }}">{{ mt.label }}</option></sc-for></sc-raw-select></label>
-            <sc-if value="{{ mgPreview }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 15px; background: var(--color-bg); border-radius: 18px; padding: 12px 16px;">{{ mgPreview }}</p></sc-if>
-            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;"><button class="btn btn-primary" onClick="{{ mgRun }}" style="white-space: nowrap;">🔀 Fusionner</button><sc-if value="{{ mgMsg }}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size: 15px;">{{ mgMsg }}</span></sc-if></div>
+          <section style="background: var(--color-surface); border-radius: 34px; padding: 28px; display: flex; flex-direction: column; gap: 16px;">
+            <div style="display: flex; flex-direction: column; gap: 4px;"><h2 style="font-size: 26px; margin: 0;">🔀 Réunir des doublons</h2><p style="margin: 0; font-size: 14.5px; opacity: .75;">1. Choisis ce que tu veux réunir. 2. Choisis à gauche celui qui disparaît, à droite celui qu’on garde. 3. Vérifie le résumé et valide.</p></div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px;"><sc-for list="{{ muModes }}" as="mm" hint-placeholder-count="4"><button onClick="{{ mm.pick }}" aria-pressed="{{ mm.on }}" style="cursor: pointer; border: none; text-align: left; display: flex; gap: 12px; align-items: flex-start; background: {{ mm.bg }}; color: {{ mm.fg }}; border-radius: 22px; padding: 14px 16px; font-family: var(--font-body); box-shadow: inset 0 0 0 1px var(--color-divider);"><span style="font-size: 26px;" aria-hidden="true">{{ mm.ico }}</span><span style="display: flex; flex-direction: column; gap: 3px;"><b style="font-size: 15.5px;">{{ mm.t }}</b><span style="font-size: 13px; opacity: .8;">{{ mm.ex }}</span></span></button></sc-for></div>
           </section>
-          <section style="background: var(--color-surface); border-radius: 34px; padding: 28px; display: flex; flex-direction: column; gap: 14px;">
-            <div style="display: flex; flex-direction: column; gap: 4px;"><h2 style="font-size: 26px; margin: 0;">Rattacher un thé comme variante</h2><p style="margin: 0; font-size: 14px; opacity: .7;">Quand un thé de l’encyclopédie est en fait un sous-type d’un autre (Da Hong Pao, Rou Gui, Shui Xian → variantes de Wuyi Yan Cha). Ses thés du commerce gardent leur nom en variante, ses propres variantes suivent, puis il disparaît de la liste des thés.</p></div>
-            <label style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .6;">Thé qui devient une variante</span>
-              <sc-raw-select class="input" value="{{ mvSrc }}" data-val="{{ mvSrc }}" onChange="{{ setMvSrc }}" style="width: 100%; box-sizing: border-box;"><option value="">Choisir le sous-type…</option><sc-for list="{{ mgTeas }}" as="mt" hint-placeholder-count="3"><option value="{{ mt.key }}" label="{{ mt.label }}">{{ mt.label }}</option></sc-for></sc-raw-select></label>
-            <label style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .6;">Variante du thé de base</span>
-              <sc-raw-select class="input" value="{{ mvTgt }}" data-val="{{ mvTgt }}" onChange="{{ setMvTgt }}" style="width: 100%; box-sizing: border-box;"><option value="">Choisir le thé de base…</option><sc-for list="{{ mgTeas }}" as="mt" hint-placeholder-count="3"><option value="{{ mt.key }}" label="{{ mt.label }}">{{ mt.label }}</option></sc-for></sc-raw-select></label>
-            <sc-if value="{{ mvPreview }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 15px; background: var(--color-bg); border-radius: 18px; padding: 12px 16px;">{{ mvPreview }}</p></sc-if>
-            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;"><button class="btn btn-primary" onClick="{{ mvRun }}" style="white-space: nowrap;">🌿 Rattacher comme variante</button><sc-if value="{{ mvMsg }}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size: 15px;">{{ mvMsg }}</span></sc-if></div>
-          </section>
-          <section style="background: var(--color-surface); border-radius: 34px; padding: 28px; display: flex; flex-direction: column; gap: 14px;">
-            <div style="display: flex; flex-direction: column; gap: 4px;"><h2 style="font-size: 26px; margin: 0;">Fusionner des thés du commerce</h2><p style="margin: 0; font-size: 14px; opacity: .7;">Quand le même thé acheté a été saisi deux fois (« Palace Pu er » et « Palace Pu er Tea »). Ses sachets et leurs dégustations passent sur celui que vous gardez.</p></div>
-            <div style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .6;">Doublons probables</span>
-              <sc-if value="{{ mpHasSugg }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 6px; flex-wrap: wrap;"><sc-for list="{{ mpSugg }}" as="ms" hint-placeholder-count="2"><button onClick="{{ ms.pick }}" style="cursor: pointer; border: none; background: var(--color-bg); border-radius: 999px; padding: 7px 14px; font-family: var(--font-body); font-size: 14px; color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-divider);">🔀 {{ ms.txt }}</button></sc-for></div></sc-if>
-              <sc-if value="{{ mpNoSugg }}" hint-placeholder-val="{{ true }}"><span style="font-size: 14px; opacity: .7;">Aucun doublon évident détecté.</span></sc-if>
+          <sc-if value="{{ muOn }}" hint-placeholder-val="{{ false }}">
+          <section style="background: var(--color-surface); border-radius: 34px; padding: 28px; display: flex; flex-direction: column; gap: 16px;">
+            <h2 style="font-size: 24px; margin: 0;">{{ muIco }} {{ muTitle }}</h2>
+            <sc-if value="{{ muHasSugg }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .6;">💡 Suggestions — un clic remplit les deux côtés</span><div style="display: flex; gap: 6px; flex-wrap: wrap;"><sc-for list="{{ muSugg }}" as="ms" hint-placeholder-count="2"><button onClick="{{ ms.pick }}" style="cursor: pointer; border: none; background: var(--color-bg); border-radius: 999px; padding: 7px 14px; font-family: var(--font-body); font-size: 14px; color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-divider); text-align: left;">{{ ms.txt }}</button></sc-for></div></div></sc-if>
+            <div style="display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap;">
+              <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 8px; background: var(--color-bg); border-radius: 24px; padding: 16px; box-shadow: inset 0 0 0 2px #c97b63;">
+                <span style="display: flex; flex-direction: column; gap: 1px;"><b style="font-size: 16px;">{{ muSL }}</b><span style="font-size: 13px; opacity: .7;">{{ muSH }}</span></span>
+                <sc-if value="{{ muSSel }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 10px; align-items: center; background: var(--color-surface); border-radius: 16px; padding: 12px 14px;"><span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;"><b style="font-size: 17px;">{{ muSName }}</b><span style="font-size: 13px; opacity: .7;">{{ muSSub }}</span></span><button onClick="{{ muSClr }}" style="cursor: pointer; border: none; border-radius: 999px; padding: 6px 12px; font-family: var(--font-body); font-size: 13px; background: var(--color-bg); color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-divider);">Changer</button></div></sc-if>
+                <sc-if value="{{ muSNo }}" hint-placeholder-val="{{ true }}">
+                  <input class="input" placeholder="🔎 Chercher…" value="{{ muQs }}" onInput="{{ setMuQs }}" style="width: 100%; box-sizing: border-box; background: var(--color-surface);">
+                  <div style="display: flex; flex-direction: column; gap: 4px; max-height: 280px; overflow-y: auto;"><sc-for list="{{ muSList }}" as="mi" hint-placeholder-count="4"><button onClick="{{ mi.pick }}" style="cursor: pointer; border: none; text-align: left; display: flex; flex-direction: column; gap: 1px; background: var(--color-surface); border-radius: 12px; padding: 8px 12px; font-family: var(--font-body); color: var(--color-text);"><span style="font-size: 15px;">{{ mi.name }}</span><span style="font-size: 12.5px; opacity: .65;">{{ mi.sub }}</span></button></sc-for></div>
+                </sc-if>
+              </div>
+              <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; flex: 0 0 auto; margin: 0 auto;"><span style="font-size: 30px;" aria-hidden="true">➜</span><button onClick="{{ muSwap }}" title="Inverser les deux côtés" style="cursor: pointer; border: none; border-radius: 999px; padding: 6px 12px; font-family: var(--font-body); font-size: 13px; background: var(--color-bg); color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-divider);">⇄ Inverser</button></div>
+              <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 8px; background: var(--color-bg); border-radius: 24px; padding: 16px; box-shadow: inset 0 0 0 2px #6f9a5c;">
+                <span style="display: flex; flex-direction: column; gap: 1px;"><b style="font-size: 16px;">{{ muTL }}</b><span style="font-size: 13px; opacity: .7;">{{ muTH }}</span></span>
+                <sc-if value="{{ muTSel }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 10px; align-items: center; background: var(--color-surface); border-radius: 16px; padding: 12px 14px;"><span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0;"><b style="font-size: 17px;">{{ muTName }}</b><span style="font-size: 13px; opacity: .7;">{{ muTSub }}</span></span><button onClick="{{ muTClr }}" style="cursor: pointer; border: none; border-radius: 999px; padding: 6px 12px; font-family: var(--font-body); font-size: 13px; background: var(--color-bg); color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-divider);">Changer</button></div></sc-if>
+                <sc-if value="{{ muTNo }}" hint-placeholder-val="{{ true }}">
+                  <input class="input" placeholder="🔎 Chercher…" value="{{ muQt }}" onInput="{{ setMuQt }}" style="width: 100%; box-sizing: border-box; background: var(--color-surface);">
+                  <div style="display: flex; flex-direction: column; gap: 4px; max-height: 280px; overflow-y: auto;"><sc-for list="{{ muTList }}" as="mi" hint-placeholder-count="4"><button onClick="{{ mi.pick }}" style="cursor: pointer; border: none; text-align: left; display: flex; flex-direction: column; gap: 1px; background: var(--color-surface); border-radius: 12px; padding: 8px 12px; font-family: var(--font-body); color: var(--color-text);"><span style="font-size: 15px;">{{ mi.name }}</span><span style="font-size: 12.5px; opacity: .65;">{{ mi.sub }}</span></button></sc-for></div>
+                </sc-if>
+              </div>
             </div>
-            <label style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .6;">Doublon à fusionner (sera supprimé)</span>
-              <sc-raw-select class="input" value="{{ mpSrc }}" data-val="{{ mpSrc }}" onChange="{{ setMpSrc }}" style="width: 100%; box-sizing: border-box;"><option value="">Choisir le thé en double…</option><sc-for list="{{ mpProds }}" as="mp" hint-placeholder-count="3"><option value="{{ mp.id }}" label="{{ mp.label }}">{{ mp.label }}</option></sc-for></sc-raw-select></label>
-            <button onClick="{{ mpSwap }}" title="Inverser les deux sélections" style="align-self: center; cursor: pointer; border: none; border-radius: 999px; padding: 6px 16px; font-family: var(--font-body); font-size: 14px; background: var(--color-bg); color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-divider);">⇅ Inverser</button>
-            <label style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .6;">Thé à garder</span>
-              <sc-raw-select class="input" value="{{ mpTgt }}" data-val="{{ mpTgt }}" onChange="{{ setMpTgt }}" style="width: 100%; box-sizing: border-box;"><option value="">Choisir le thé à garder…</option><sc-for list="{{ mpProds }}" as="mp" hint-placeholder-count="3"><option value="{{ mp.id }}" label="{{ mp.label }}">{{ mp.label }}</option></sc-for></sc-raw-select></label>
-            <sc-if value="{{ mpPreview }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 15px; background: var(--color-bg); border-radius: 18px; padding: 12px 16px;">{{ mpPreview }}</p></sc-if>
-            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;"><button class="btn btn-primary" onClick="{{ mpRun }}" style="white-space: nowrap;">🔀 Fusionner</button><sc-if value="{{ mpMsg }}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size: 15px;">{{ mpMsg }}</span></sc-if></div>
-          </section>
-          <section style="background: var(--color-surface); border-radius: 34px; padding: 28px; display: flex; flex-direction: column; gap: 14px;">
-            <div style="display: flex; flex-direction: column; gap: 4px;"><h2 style="font-size: 26px; margin: 0;">Fusionner des sachets</h2><p style="margin: 0; font-size: 14px; opacity: .7;">Un sachet saisi deux fois, ou deux sachets du même thé versés dans la même boîte. Les dégustations passent sur le sachet gardé.</p></div>
-            <div style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .6;">Doublons probables (même thé, même propriétaire)</span>
-              <sc-if value="{{ msHasSugg }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 6px; flex-wrap: wrap;"><sc-for list="{{ msSugg }}" as="mz" hint-placeholder-count="2"><button onClick="{{ mz.pick }}" style="cursor: pointer; border: none; background: var(--color-bg); border-radius: 999px; padding: 7px 14px; font-family: var(--font-body); font-size: 14px; color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-divider); text-align: left;">🔀 {{ mz.txt }}</button></sc-for></div></sc-if>
-              <sc-if value="{{ msNoSugg }}" hint-placeholder-val="{{ true }}"><span style="font-size: 14px; opacity: .7;">Aucun doublon évident détecté.</span></sc-if>
+            <sc-if value="{{ muSum }}" hint-placeholder-val="{{ false }}"><button onClick="{{ muSumT }}" aria-pressed="{{ muSumOn }}" style="align-self: flex-start; cursor: pointer; border: none; border-radius: 999px; padding: 7px 14px; font-family: var(--font-body); font-size: 14px; background: {{ muSumBg }}; color: {{ muSumFg }}; box-shadow: inset 0 0 0 1px var(--color-divider);">➕ Additionner les quantités (deux vrais sachets réunis, pas une saisie en double)</button></sc-if>
+            <sc-if value="{{ muPrev }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 10px; background: var(--color-bg); border-radius: 18px; padding: 14px 16px;"><span aria-hidden="true" style="font-size: 20px;">📋</span><span style="display: flex; flex-direction: column; gap: 3px;"><b style="font-size: 14px;">Ce qui va se passer</b><span style="font-size: 15px; line-height: 1.5;">{{ muPrev }}</span></span></div></sc-if>
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+              <sc-if value="{{ muReady }}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary" onClick="{{ muRun }}" style="text-align: left;">🔀 {{ muGo }}</button></sc-if>
+              <sc-if value="{{ muNotReady }}" hint-placeholder-val="{{ true }}"><span style="font-size: 14px; opacity: .7;">Choisis les deux côtés pour continuer.</span></sc-if>
+              <sc-if value="{{ muMsg }}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size: 15px;">✅ {{ muMsg }}</span></sc-if>
             </div>
-            <label style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .6;">Sachet en double (sera supprimé)</span>
-              <sc-raw-select class="input" value="{{ msSrc }}" data-val="{{ msSrc }}" onChange="{{ setMsSrc }}" style="width: 100%; box-sizing: border-box;"><option value="">Choisir le sachet en double…</option><sc-for list="{{ msSacs }}" as="sz" hint-placeholder-count="3"><option value="{{ sz.id }}" label="{{ sz.label }}">{{ sz.label }}</option></sc-for></sc-raw-select></label>
-            <button onClick="{{ msSwap }}" title="Inverser les deux sélections" style="align-self: center; cursor: pointer; border: none; border-radius: 999px; padding: 6px 16px; font-family: var(--font-body); font-size: 14px; background: var(--color-bg); color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-divider);">⇅ Inverser</button>
-            <label style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .6;">Sachet à garder</span>
-              <sc-raw-select class="input" value="{{ msTgt }}" data-val="{{ msTgt }}" onChange="{{ setMsTgt }}" style="width: 100%; box-sizing: border-box;"><option value="">Choisir le sachet à garder…</option><sc-for list="{{ msSacs }}" as="sz" hint-placeholder-count="3"><option value="{{ sz.id }}" label="{{ sz.label }}">{{ sz.label }}</option></sc-for></sc-raw-select></label>
-            <button onClick="{{ toggleMsSum }}" aria-pressed="{{ msSum }}" style="align-self: flex-start; cursor: pointer; border: none; border-radius: 999px; padding: 7px 14px; font-family: var(--font-body); font-size: 14px; background: {{ msSumBg }}; color: {{ msSumFg }}; box-shadow: inset 0 0 0 1px var(--color-divider);">➕ Additionner les quantités (deux vrais sachets réunis)</button>
-            <sc-if value="{{ msPreview }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 15px; background: var(--color-bg); border-radius: 18px; padding: 12px 16px;">{{ msPreview }}</p></sc-if>
-            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;"><button class="btn btn-primary" onClick="{{ msRun }}" style="white-space: nowrap;">🔀 Fusionner les sachets</button><sc-if value="{{ msMsg }}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size: 15px;">{{ msMsg }}</span></sc-if></div>
           </section>
+          </sc-if>
         </sc-if>
         <sc-if value="{{ tabMrqOn }}" hint-placeholder-val="{{ false }}">
           <section style="background: var(--color-surface); border-radius: 34px; padding: 28px; display: flex; flex-direction: column; gap: 14px;">
@@ -4831,7 +4819,7 @@ class Component extends DCLogic {
   setFriends(list) { this.setOpt('friends', list); }
 
   mergeVals() {
-    if (this.state.addTab !== 'mrg') return { mgTeas: [], mpProds: [], mpSugg: [], msSacs: [], msSugg: [], mvPreview: '', mvMsg: '' };
+    if (this.state.addTab !== 'mrg') return { mgTeas: [], mpProds: [], mpSugg: [], msSacs: [], msSugg: [], mvPreview: '', mvMsg: '', muModes: [], muSList: [], muTList: [], muSugg: [] };
     const all = [];
     Object.keys(this.families).forEach(k => this.listFor(k, true).forEach(t => all.push({ fam: k, name: t.name, orig: t.orig || t.name, key: k + '|' + (t.orig || t.name) })));
     const a = this.getAdds();
@@ -4841,7 +4829,7 @@ class Component extends DCLogic {
     const dAll = this.declAll();
     let preview = '';
     if (src && tgt) preview = src.key === tgt.key ? 'Choisissez deux thés différents.' : cnt(src.name) + ' thé(s) du commerce et ' + (dAll[src.name] || []).length + ' variante(s) de « ' + src.name + ' » seront rattachés à « ' + tgt.name + ' » (' + this.families[tgt.fam].name + '). « ' + src.name + ' » sera retiré de l’encyclopédie.';
-    return { mgTeas: all.map(x => ({ key: x.key, label: x.name + ' — ' + this.families[x.fam].name + ' · ' + cnt(x.name) + ' thé(s) du commerce' })),
+    const R = { mgTeas: all.map(x => ({ key: x.key, label: x.name + ' — ' + this.families[x.fam].name + ' · ' + cnt(x.name) + ' thé(s) du commerce', name: x.name, sub: this.families[x.fam].name + ' · ' + cnt(x.name) + ' thé' + (cnt(x.name) > 1 ? 's' : '') + ' du commerce' })),
       mgSrc: this.state.mgSrc || '', mgTgt: this.state.mgTgt || '', setMgSrc: e => this.setState({ mgSrc: e.target.value, mgMsg: '' }), setMgTgt: e => this.setState({ mgTgt: e.target.value, mgMsg: '' }),
       mgSwap: () => this.setState(st => ({ mgSrc: st.mgTgt || '', mgTgt: st.mgSrc || '', mgMsg: '' })),
       mgPreview: preview, mgMsg: this.state.mgMsg || '',
@@ -4879,6 +4867,48 @@ class Component extends DCLogic {
         }));
         this.setState({ mvSrc: '', mvTgt: '', mvMsg: '« ' + vs.name + ' » est maintenant une variante de « ' + vt.name + ' » (' + n + ' thé(s) du commerce déplacés).' });
       }, ...this.mergeProdVals(), ...this.mergeSacVals() };
+    // suggestions pour l'encyclopédie : même nom une fois nettoyé (« Le Bai Mu Dan » / « Bai Mu Dan »)
+    const clean = n => this.norm(n).replace(/\(.*?\)/g, '').replace(/^(le|la|les|the|thé|tea)\s+/, '').replace(/[^a-z0-9]/g, '');
+    R.mgSugg = []; for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) { const x = all[i], y = all[j]; if (clean(x.name) && clean(x.name) === clean(y.name)) { const keep = cnt(y.name) > cnt(x.name) ? y : x, drop = keep === x ? y : x; R.mgSugg.push({ txt: drop.name + '  →  ' + keep.name, pick: () => this.setState({ mgSrc: drop.key, mgTgt: keep.key, mgMsg: '' }) }); } }
+    // suggestions de variantes : les grands thés de roche des Wuyi
+    const base = all.find(x => /yan cha|rocky/i.test(x.name));
+    R.mvSugg = base ? all.filter(x => x !== base && x.fam === 'oolong' && /^(da hong pao|rou gui|shui xian|tie luo han|bai ji guan|shui jin gui|qi lan)$/i.test(this.norm(x.name))).map(x => ({ txt: x.name + '  →  variante de ' + base.name, pick: () => this.setState({ mvSrc: x.key, mvTgt: base.key, mvMsg: '' }) })) : [];
+    return Object.assign(R, this.mergeUi(R));
+  }
+
+  // Écran « Fusionner » : on choisit d'abord ce qu'on veut faire, puis les deux éléments (celui qui disparaît → celui qu'on garde)
+  mergeUi(R) {
+    const mode = this.state.mgMode || '';
+    const M = {
+      enc: { ico: '📖', t: 'Un thé en double dans l’encyclopédie', ex: 'ex. « Le Bai Mu Dan » et « Bai Mu Dan »', sK: 'mgSrc', tK: 'mgTgt', msgK: 'mgMsg',
+        items: R.mgTeas.map(x => ({ id: x.key, name: x.name, sub: x.sub })), sugg: R.mgSugg, run: R.mgRun, prev: R.mgPreview, msg: R.mgMsg,
+        sL: 'Le nom en trop', sH: 'il disparaît de l’encyclopédie', tL: 'Le bon nom', tH: 'il récupère les thés achetés et les variantes', go: 'Fusionner' },
+      var: { ico: '🌿', t: 'Un thé qui est en fait une variante d’un autre', ex: 'ex. Da Hong Pao, Rou Gui → variantes de Wuyi Yan Cha', sK: 'mvSrc', tK: 'mvTgt', msgK: 'mvMsg',
+        items: R.mgTeas.map(x => ({ id: x.key, name: x.name, sub: x.sub })), sugg: R.mvSugg, run: R.mvRun, prev: R.mvPreview, msg: R.mvMsg,
+        sL: 'Le sous-type', sH: 'il devient une variante', tL: 'Le thé de base', tH: 'il accueille la variante', go: 'Rattacher comme variante' },
+      prod: { ico: '🛍️', t: 'Un thé acheté saisi deux fois', ex: 'ex. « Palace Pu er » et « Palace Pu er Tea » de la même boutique', sK: 'mpSrc', tK: 'mpTgt', msgK: 'mpMsg',
+        items: R.mpProds.map(x => { const i = x.label.indexOf(' · '); return { id: x.id, name: i > 0 ? x.label.slice(0, i) : x.label, sub: i > 0 ? x.label.slice(i + 3) : '' }; }), sugg: R.mpSugg, run: R.mpRun, prev: R.mpPreview, msg: R.mpMsg,
+        sL: 'Le doublon', sH: 'il est supprimé, ses sachets partent sur l’autre', tL: 'Celui qu’on garde', tH: 'il récupère les sachets et les dégustations', go: 'Fusionner' },
+      sac: { ico: '🫙', t: 'Deux sachets du même thé', ex: 'ex. un sachet saisi deux fois, ou deux sachets versés dans la même boîte', sK: 'msSrc', tK: 'msTgt', msgK: 'msMsg',
+        items: R.msSacs.map(x => { const i = x.label.indexOf(' · '); return { id: x.id, name: i > 0 ? x.label.slice(0, i) : x.label, sub: i > 0 ? x.label.slice(i + 3) : '' }; }), sugg: R.msSugg, run: R.msRun, prev: R.msPreview, msg: R.msMsg,
+        sL: 'Le sachet en double', sH: 'il est supprimé', tL: 'Le sachet qu’on garde', tH: 'il récupère les dégustations', go: 'Fusionner les sachets' }
+    };
+    const out = { muModes: Object.keys(M).map(k => ({ ico: M[k].ico, t: M[k].t, ex: M[k].ex, on: mode === k, bg: mode === k ? 'var(--color-accent)' : 'var(--color-bg)', fg: mode === k ? '#fff' : 'var(--color-text)', pick: () => this.setState({ mgMode: mode === k ? '' : k, muQs: '', muQt: '' }) })), muOn: !!M[mode], muOff: !M[mode] };
+    const C = M[mode]; if (!C) return out;
+    const sId = this.state[C.sK] || '', tId = this.state[C.tK] || '';
+    const find = id => C.items.find(x => x.id === id);
+    const list = (q, other, key) => { const n = this.norm(q || ''); return C.items.filter(x => x.id !== other && (!n || this.norm(x.name + ' ' + x.sub).indexOf(n) >= 0)).slice(0, 60).map(x => ({ name: x.name, sub: x.sub, pick: () => this.setState({ [key]: x.id, [C.msgK]: '' }) })); };
+    const S = find(sId), T = find(tId);
+    Object.assign(out, { muIco: C.ico, muTitle: C.t, muEx: C.ex, muSL: C.sL, muSH: C.sH, muTL: C.tL, muTH: C.tH,
+      muSugg: C.sugg || [], muHasSugg: !!(C.sugg || []).length,
+      muSSel: !!S, muSNo: !S, muSName: S ? S.name : '', muSSub: S ? S.sub : '', muSClr: () => this.setState({ [C.sK]: '', [C.msgK]: '' }),
+      muTSel: !!T, muTNo: !T, muTName: T ? T.name : '', muTSub: T ? T.sub : '', muTClr: () => this.setState({ [C.tK]: '', [C.msgK]: '' }),
+      muQs: this.state.muQs || '', muQt: this.state.muQt || '', setMuQs: e => this.setState({ muQs: e.target.value }), setMuQt: e => this.setState({ muQt: e.target.value }),
+      muSList: S ? [] : list(this.state.muQs, tId, C.sK), muTList: T ? [] : list(this.state.muQt, sId, C.tK),
+      muSwap: () => this.setState({ [C.sK]: tId, [C.tK]: sId, [C.msgK]: '' }), muBoth: !!(S && T),
+      muPrev: S && T ? C.prev : '', muGo: S && T ? C.go + ' « ' + S.name + ' » → « ' + T.name + ' »' : C.go, muRun: C.run, muReady: !!(S && T), muNotReady: !(S && T), muMsg: C.msg || '',
+      muSum: mode === 'sac', muSumOn: !!this.state.msSum, muSumBg: R.msSumBg, muSumFg: R.msSumFg, muSumT: R.toggleMsSum });
+    return out;
   }
 
   // Fusion de deux sachets (saisi deux fois, ou deux sachets du même thé réunis)
