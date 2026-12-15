@@ -1420,6 +1420,11 @@ window.mdtCsvX = (function () {
           <span class="set-l" style="text-transform: none; letter-spacing: 0;">« Mes salons et mes amis » : les membres de tes salons te voient même s’ils ne sont pas dans tes amis (le fil du salon reste complet). S’applique à la liste des thés de la maison, aux dégustations et au fil du salon. Les personnes avec qui tu dégustes voient toujours la dégustation partagée, et tes notes comptent toujours (anonymement) dans les moyennes.</span>
         </section>
         <section class="set-card">
+          <h2 class="set-h">📷 Mes photos de boîtes et de thés</h2>
+          <div class="set-opts"><sc-for list="{{ sett.setPhotos }}" as="o" hint-placeholder-count="2"><button class="{{ o.cls }}" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}"><b>{{ o.label }}</b><small>{{ o.sub }}</small></button></sc-for></div>
+          <span class="set-l" style="text-transform: none; letter-spacing: 0;">Quand quelqu’un ajoute un thé que tu as déjà photographié, il peut choisir ta photo au lieu d’en prendre une. Passer en « Personnelles » retire tes photos de ce choix (celles déjà reprises restent sur leurs sachets).</span>
+        </section>
+        <section class="set-card">
           <h2 class="set-h">💶 Qui peut voir ce que j’ai dépensé ?</h2>
           <div class="set-opts"><sc-for list="{{ sett.setPrice }}" as="o" hint-placeholder-count="4"><button class="{{ o.cls }}" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}"><b>{{ o.label }}</b><small>{{ o.sub }}</small></button></sc-for></div>
           <span class="set-l" style="text-transform: none; letter-spacing: 0;">Les prix payés pour tes sachets et ton matériel (et les prix au gramme qui en découlent). Toi, tu les vois toujours.</span>
@@ -2293,7 +2298,7 @@ window.mdtCsvX = (function () {
               <sc-if value="{{ lfOwnersOn }}" hint-placeholder-val="{{ false }}"><div role="radiogroup" aria-label="Sachet à" style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;"><span style="font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .6; margin-right: 4px;">Sachet à</span><sc-for list="{{ lfOwners }}" as="ow" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{ ow.on }}" onClick="{{ ow.go }}" style="cursor: pointer; border: none; border-radius: 999px; padding: 6px 14px; font-family: var(--font-body); font-size: 14px; background: {{ ow.bg }}; color: {{ ow.fg }}; box-shadow: inset 0 0 0 1px var(--color-divider);">{{ ow.label }}</button></sc-for></div></sc-if>
               <input class="input" type="search" value="{{ lotQ }}" onInput="{{ setLotQ }}" placeholder="{{ lfTeaPh }}" aria-label="Rechercher le thé dégusté" autoComplete="off" style="width: 100%; box-sizing: border-box; font-size: 16px; padding: 12px 16px;">
               <div role="listbox" aria-label="Suggestions" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px;">
-                <sc-for list="{{ lfSugg }}" as="sg" hint-placeholder-count="4"><button type="button" role="option" aria-selected="{{ sg.on }}" onClick="{{ sg.pick }}" style="cursor: pointer; text-align: left; border: none; border-radius: 16px; padding: 10px 13px; background: var(--color-bg); box-shadow: inset 0 0 0 1px var(--color-divider); font-family: var(--font-body); color: var(--color-text); display: flex; flex-direction: column; gap: 2px;" style-hover="box-shadow: inset 0 0 0 2px var(--color-accent);"><b style="font-size: 15px;">{{ sg.name }}</b><span style="font-size: 12.5px; opacity: .7;">{{ sg.sub }}</span></button></sc-for>
+                <sc-for list="{{ lfSugg }}" as="sg" hint-placeholder-count="4"><button type="button" role="option" aria-selected="{{ sg.on }}" onClick="{{ sg.pick }}" style="cursor: pointer; text-align: left; border: none; border-radius: 16px; padding: 10px 13px; background: var(--color-bg); box-shadow: inset 0 0 0 1px var(--color-divider); font-family: var(--font-body); color: var(--color-text); display: flex; flex-direction: column; gap: 2px;" style-hover="box-shadow: inset 0 0 0 2px var(--color-accent);"><span style="display: flex; gap: 10px; align-items: center;"><sc-if value="{{ sg.hasPh }}" hint-placeholder-val="{{ false }}"><img src="{{ sg.ph }}" alt="" style="width: 52px; height: 52px; object-fit: cover; border-radius: 12px; flex: none;"></sc-if><sc-if value="{{ sg.noPh }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width: 52px; height: 52px; border-radius: 12px; flex: none; background: {{ sg.col }}; display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-size: 22px; color: rgba(0,0,0,.55);">{{ sg.ini }}</span></sc-if><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0;"><b style="font-size: 15px;">{{ sg.name }}</b><span style="font-size: 12.5px; opacity: .7;">{{ sg.sub }}</span></span></span></button></sc-for>
               </div>
               <sc-if value="{{ lfSuggMore }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; opacity: .7;">{{ lfSuggMore }}</span></sc-if>
               <sc-if value="{{ lfSuggNone }}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; opacity: .75;">{{ lfSuggNone }}</span></sc-if>
@@ -3301,22 +3306,24 @@ window.mdtCsvX = (function () {
                   <sc-for list="{{ freqOptions }}" as="q" hint-placeholder-count="0"><option value="{{ q.code }}">{{ q.code }} · {{ q.label }}</option></sc-for>
                 </sc-raw-select>
               </label>
-              <div style="display: flex; flex-direction: column; gap: 8px; ">
-                <span style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .6;">Photo du thé</span>
-                <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
-                  <sc-if value="{{ form.prodPhoto }}" hint-placeholder-val="{{ false }}"><img class="thumb" src="{{ form.prodPhoto }}" alt="Photo du thé" style="width: 96px; height: 96px;"></sc-if>
-                  <label class="btn btn-secondary" style="white-space: nowrap; cursor: pointer;">📷 {{ prodPhotoBtn }}<input type="file" accept="image/*" onChange="{{ onProdPhoto }}" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"></label>
-                  <sc-if value="{{ form.prodPhoto }}" hint-placeholder-val="{{ false }}"><button class="btn btn-secondary" onClick="{{ cropProdPhoto }}" style="white-space: nowrap;">✂️ Recadrer</button><button class="btn btn-ghost" onClick="{{ onProdPhotoClear }}" style="white-space: nowrap;">Retirer</button></sc-if>
-                  <sc-if value="{{ prodPhotoMsg }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; opacity: .7;">{{ prodPhotoMsg }}</span></sc-if>
-                </div>
-              </div>
-              <div style="display: flex; flex-direction: column; gap: 8px; ">
-                <span style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .6;">Photo du sachet</span>
+              <div style="display: flex; flex-direction: column; gap: 8px; grid-column: 1 / -1;">
+                <span style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .6;">📦 Photo de la boîte (ce qu’on voit sur l’étagère)</span>
+                <sc-if value="{{ poolBoxOn }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; opacity: .75;">Boîtes déjà photographiées pour ce thé — touche celle qui ressemble à la tienne, ou prends ta photo :</span><div style="display: flex; gap: 8px; flex-wrap: wrap;"><sc-for list="{{ poolBox }}" as="pp" hint-placeholder-count="0"><button type="button" onClick="{{ pp.pick }}" aria-pressed="{{ pp.on }}" title="Photo de {{ pp.by }}" style="cursor: pointer; border: {{ pp.bd }}; padding: 0; border-radius: 14px; overflow: hidden; background: none; display: flex; flex-direction: column; align-items: center; font-family: var(--font-body);"><img src="{{ pp.url }}" alt="Photo de {{ pp.by }}" style="width: 76px; height: 76px; object-fit: cover; display: block;"><span style="font-size: 11px; opacity: .7; padding: 2px 4px;">{{ pp.by }}</span></button></sc-for></div></sc-if>
                 <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
                   <sc-if value="{{ form.sachetPhoto }}" hint-placeholder-val="{{ false }}"><img class="thumb" src="{{ form.sachetPhoto }}" alt="Photo du sachet" style="width: 96px; height: 96px;"></sc-if>
                   <label class="btn btn-secondary" style="white-space: nowrap; cursor: pointer;">📷 {{ sachetPhotoBtn }}<input type="file" accept="image/*" onChange="{{ onSachetPhoto }}" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"></label>
                   <sc-if value="{{ form.sachetPhoto }}" hint-placeholder-val="{{ false }}"><button class="btn btn-secondary" onClick="{{ cropSachetPhoto }}" style="white-space: nowrap;">✂️ Recadrer</button></sc-if><sc-if value="{{ form.sachetPhoto }}" hint-placeholder-val="{{ false }}"><button class="btn btn-ghost" onClick="{{ onSachetPhotoClear }}" style="white-space: nowrap;">Retirer</button></sc-if>
                   <sc-if value="{{ sachetPhotoMsg }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; opacity: .7;">{{ sachetPhotoMsg }}</span></sc-if>
+                </div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 8px; grid-column: 1 / -1;">
+                <span style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .6;">🍃 Photo du thé (les feuilles)</span>
+                <sc-if value="{{ poolTheOn }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; opacity: .75;">Photos partagées pour ce thé — touche-en une pour la reprendre, ou prends la tienne :</span><div style="display: flex; gap: 8px; flex-wrap: wrap;"><sc-for list="{{ poolThe }}" as="pp" hint-placeholder-count="0"><button type="button" onClick="{{ pp.pick }}" aria-pressed="{{ pp.on }}" title="Photo de {{ pp.by }}" style="cursor: pointer; border: {{ pp.bd }}; padding: 0; border-radius: 14px; overflow: hidden; background: none; display: flex; flex-direction: column; align-items: center; font-family: var(--font-body);"><img src="{{ pp.url }}" alt="Photo de {{ pp.by }}" style="width: 76px; height: 76px; object-fit: cover; display: block;"><span style="font-size: 11px; opacity: .7; padding: 2px 4px;">{{ pp.by }}</span></button></sc-for></div></sc-if>
+                <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+                  <sc-if value="{{ form.prodPhoto }}" hint-placeholder-val="{{ false }}"><img class="thumb" src="{{ form.prodPhoto }}" alt="Photo du thé" style="width: 96px; height: 96px;"></sc-if>
+                  <label class="btn btn-secondary" style="white-space: nowrap; cursor: pointer;">📷 {{ prodPhotoBtn }}<input type="file" accept="image/*" onChange="{{ onProdPhoto }}" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"></label>
+                  <sc-if value="{{ form.prodPhoto }}" hint-placeholder-val="{{ false }}"><button class="btn btn-secondary" onClick="{{ cropProdPhoto }}" style="white-space: nowrap;">✂️ Recadrer</button><button class="btn btn-ghost" onClick="{{ onProdPhotoClear }}" style="white-space: nowrap;">Retirer</button></sc-if>
+                  <sc-if value="{{ prodPhotoMsg }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; opacity: .7;">{{ prodPhotoMsg }}</span></sc-if>
                 </div>
               </div>
               <label style="display: flex; flex-direction: column; gap: 6px; grid-column: 1 / -1;">
@@ -3637,6 +3644,7 @@ window.mdtCsvX = (function () {
                       <sc-if value="{{ sa.adjOpen }}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;"><label style="display: flex; align-items: center; gap: 8px; font-size: 14px;">Il reste <input class="input" inputMode="decimal" aria-label="Quantité restante" value="{{ sa.adjVal }}" onChange="{{ sa.adjEdit }}" onKeyDown="{{ sa.adjKey }}" style="width: 100px; font-size: 16px; padding: 6px 12px; min-height: 0;"> {{ sa.adjUnit }}</label><button class="btn btn-primary" onClick="{{ sa.adjSave }}" style="white-space: nowrap;">Enregistrer</button><button class="btn btn-ghost" onClick="{{ sa.adjToggle }}" style="white-space: nowrap;">Annuler</button></div></sc-if>
                       <sc-if value="{{ sa.hasPortions }}" hint-placeholder-val="{{ false }}"><sc-for list="{{ sa.portions }}" as="pt" hint-placeholder-count="1"><div class="sac-stock"><div class="sac-bar" role="img" aria-label="{{ pt.txt }}"><i style="width: {{ pt.pct }}%; background: var(--color-accent);"></i></div><div class="sac-stock-row"><span style="margin-right: auto;">{{ pt.txt }}<sc-if value="{{ pt.canTake }}" hint-placeholder-val="{{ false }}"> · <button onClick="{{ pt.take }}" style="cursor: pointer; border: none; background: transparent; padding: 0; font-family: var(--font-body); font-size: 13.5px; font-weight: 600; color: var(--color-accent-700);">reprendre</button></sc-if></span><sc-if value="{{ pt.isMe }}" hint-placeholder-val="{{ false }}"><button onClick="{{ pt.updP }}" style="cursor: pointer; border: none; background: transparent; padding: 0; font-family: var(--font-body); font-size: 13.5px; font-weight: 600; color: var(--color-accent-700);">Ajuster ma part</button><button onClick="{{ pt.toggleEmptyP }}" aria-pressed="{{ pt.emptyBox }}" style="cursor: pointer; display: inline-flex; align-items: center; gap: 6px; border: none; background: transparent; padding: 0; font-family: var(--font-body); font-size: 13.5px; color: var(--color-text);"><span style="width: 16px; height: 16px; border-radius: 5px; border: 2px solid var(--color-accent-700); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; line-height: 1;">{{ pt.emptyBox }}</span>Ma part est vide</button></sc-if></div></div></sc-for></sc-if>
                       <sc-if value="{{ sa.showFacts }}" hint-placeholder-val="{{ true }}"><div class="sac-facts"><sc-for list="{{ sa.facts2 }}" as="fc" hint-placeholder-count="3"><span><em>{{ fc.k }}</em> {{ fc.v }}</span></sc-for></div></sc-if>
+                      <sc-if value="{{ sa.boxMine }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;"><label style="cursor: pointer; border-radius: 999px; padding: 6px 13px; font-size: 13.5px; background: var(--color-bg); box-shadow: inset 0 0 0 1px var(--color-divider); position: relative;">{{ sa.boxBtn }}<input type="file" accept="image/*" onChange="{{ sa.onBox }}" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;"></label><sc-if value="{{ sa.boxInfoOn }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12.5px; opacity: .65;">{{ sa.boxInfo }}</span></sc-if><sc-if value="{{ sa.boxOldOn }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; gap: 6px; align-items: center; font-size: 12.5px; opacity: .75;">Anciennes boîtes :<sc-for list="{{ sa.boxOld }}" as="bo" hint-placeholder-count="0"><a href="{{ bo.u }}" target="_blank" rel="noopener" title="{{ bo.t }}"><img src="{{ bo.u }}" alt="{{ bo.t }}" style="width: 34px; height: 34px; object-fit: cover; border-radius: 8px; vertical-align: middle;"></a></sc-for></span></sc-if></div></sc-if>
                       <sc-if value="{{ sa.note }}" hint-placeholder-val="{{ false }}"><p class="sac-note">{{ sa.note }}</p></sc-if>
                       <sc-if value="{{ sa.showCode }}" hint-placeholder-val="{{ true }}"><span class="sac-code">{{ sa.code }}</span></sc-if>
                       <sc-if value="{{ sa.sharing }}" hint-placeholder-val="{{ false }}">
@@ -6083,7 +6091,10 @@ class Component extends DCLogic {
     const choice = (key, def, VIS) => VIS.map(v => { const on = (pr[key] || def) === v[0]; return { label: v[1] + ' ' + v[2], sub: v[3], on: on, cls: on ? 'set-opt on' : 'set-opt', pick: () => { this.setPrefs({ [key]: v[0] }); this.setState({ setMsg: 'Enregistré ✓' }); } }; });
     const U = this.units(); const ug = (title, key, L) => ({ title: title, opts: L.map(x => { const on = U[key] === x[0]; return { label: x[1], sub: x[2], on: on, cls: on ? 'set-opt on' : 'set-opt', pick: () => { this.setUnits({ [key]: x[0] }); this.setState({ setMsg: 'Unités enregistrées ✓' }); } }; }) });
     const setUnits = [ug('🌡 Température', 't', [['C', '°C', 'Celsius'], ['F', '°F', 'Fahrenheit']]), ug('💧 Volume', 'v', [['cl', 'cL / L', 'centilitres, litres'], ['floz', 'fl oz', 'onces liquides (US)']]), ug('⚖️ Masse', 'm', [['g', 'g', 'grammes'], ['oz', 'oz', 'onces']])];
-    return { setUnits: setUnits, setProfile: choice('profileVis', 'friends', VIS3), setContent: choice('contentVis', 'public', VIS4), setPrice: choice('priceVis', 'public', VIS4),
+    const PV = (pr.photoVis || 'public');
+    const setPhotos = [['public', '🌍 Publiques', 'Les autres peuvent reprendre tes photos de boîte et de thé pour leur propre sachet du même thé'], ['private', '🔒 Personnelles', 'Tes photos ne sont proposées à personne d’autre (elles restent visibles sur tes sachets selon le réglage ci-dessus)']]
+      .map(v => ({ label: v[1], sub: v[2], on: PV === v[0], cls: PV === v[0] ? 'set-opt on' : 'set-opt', pick: () => this.setPhotoVis(v[0]) }));
+    return { setPhotos: setPhotos, setUnits: setUnits, setProfile: choice('profileVis', 'friends', VIS3), setContent: choice('contentVis', 'public', VIS4), setPrice: choice('priceVis', 'public', VIS4),
       setDesc: this.state.setDesc != null ? this.state.setDesc : (prof.desc || ''), onSetDesc: e => this.setState({ setDesc: e.target.value }),
       saveDesc: () => { const all = Object.assign({}, (this.getAdds().options || {}).profiles || {}); all[me] = Object.assign({}, all[me], { desc: String(this.state.setDesc != null ? this.state.setDesc : prof.desc || '').trim() }); this.setOpt('profiles', all); this.setState({ setDesc: null, setMsg: 'Description enregistrée ✓' }); },
       setTag: this.userTag(me), setMsg: this.state.setMsg || '', openProfile: () => this.setState({ view: 'profile', profUser: me, profEdit: false }),
@@ -7572,12 +7583,13 @@ class Component extends DCLogic {
   collection() { return this.memo('coll', '', () => this._collection()).slice(); }
   _collection() {
     const a = this.getAdds(); const pById = new Map(a.prods.map(x => [x.id, x]));
+    const pool = this.photoPoolAll(); const common = pid => ((pool[pid] || []).find(x => x.kind === 'box') || {}).url || '';
     return a.sachets.map(sa => {
       const pr = pById.get(sa.prodId);
       if (!pr) return null;
       return { id: sa.id, prodId: pr.id, owner: sa.owner, shares: sa.shares || [], portionAdj: sa.portionAdj || {}, portionEmpty: sa.portionEmpty || {}, owners: [sa.owner].concat((sa.shares || []).map(x => x.to)).filter((x, i, arr) => x && arr.indexOf(x) === i),
         recoTemp: pr.recoTemp || '', recoQty: pr.recoQty || '', recoTimes: pr.recoTimes || '',
-        the: pr.the, variante: pr.variante || '', nom: pr.nom || '', marque: pr.marque || '', ville: sa.ville || pr.ville || '', boutique: pr.boutique || '', ref: pr.ref || '', tags: pr.tags || [], prodComment: pr.commentaire || '', prodCode: pr.code || '', prodPhoto: sa.photoThe || '', photo: sa.photo || '', history: sa.history || [], adjust: sa.adjust || null, empty: sa.empty,
+        the: pr.the, variante: pr.variante || '', nom: pr.nom || '', marque: pr.marque || '', ville: sa.ville || pr.ville || '', boutique: pr.boutique || '', ref: pr.ref || '', tags: pr.tags || [], prodComment: pr.commentaire || '', prodCode: pr.code || '', prodPhoto: sa.photoThe || '', photo: sa.photo || '', boxPhoto: sa.photo || common(pr.id), boxCommon: !sa.photo && !!common(pr.id), photoFrom: sa.photoFrom || '', photoTheFrom: sa.photoTheFrom || '', boxHist: sa.boxHist || [], history: sa.history || [], adjust: sa.adjust || null, empty: sa.empty,
         code: sa.code || '', achat: sa.achat || '', prodDate: sa.prodDate || '', annee: sa.prodDate || '', lot: sa.lot || '', prixMode: sa.prixMode || 'poids', prixPaye: sa.prixPaye || '', quantite: sa.quantite || '', freq: sa.freq || '', commentaire: sa.commentaire || '' };
     }).filter(Boolean);
   }
@@ -7653,7 +7665,8 @@ class Component extends DCLogic {
         if (error) throw error;
         out = this.sb.storage.from('photos').getPublicUrl(path).data.publicUrl;
       } else out = c.toDataURL('image/jpeg', 0.72);
-      if (field === 'lf.photos') this.setState(s => { const cur = this.logPhotos(s.lf || {}); const n = cur.filter(p => /^\d+$/.test(p.i || '')).length; return { [msgKey]: '', lf: Object.assign({}, s.lf, { photos: cur.concat([{ u: out, i: String(n + 1) }]), photo: '' }) }; });
+      if (field.indexOf('box:') === 0) { this.setState({ [msgKey]: '' }); this.changeBox(field.slice(4), out); }
+      else if (field === 'lf.photos') this.setState(s => { const cur = this.logPhotos(s.lf || {}); const n = cur.filter(p => /^\d+$/.test(p.i || '')).length; return { [msgKey]: '', lf: Object.assign({}, s.lf, { photos: cur.concat([{ u: out, i: String(n + 1) }]), photo: '' }) }; });
       else if (field.indexOf('lf.') === 0) { const k = field.slice(3); this.setState(s => ({ [msgKey]: '', lf: Object.assign({}, s.lf, { [k]: out }) })); }
       else this.setState(s => ({ [msgKey]: '', form: Object.assign({}, s.form, { [field]: out }) }));
     } catch (e) {
@@ -8228,6 +8241,29 @@ class Component extends DCLogic {
       tkShowAvis: !!this.state.tkAvis, tkHideAvis: !this.state.tkAvis, tkToggleAvis: () => this.setState(s0 => ({ tkAvis: !s0.tkAvis })),
       tkGo: go });
   }
+  // ---------- Photos partagées : chaque thé acheté (commun à tous) garde les photos que leurs auteurs ont rendues publiques
+  //   prod.photos = [{ url, by, kind: 'box' | 'the', ts }] ; réglage « photoVis » (Réglages) : 'public' (défaut) ou 'private'
+  photoPublic(u) { return (this.prefsOf(u).photoVis || 'public') === 'public'; }
+  photoPoolAll() { return this.memo('photoPool', '', () => { const a = this.getAdds(); const out = {};
+    const add = (pid, url, by, kind, ts) => { if (!url || !pid || !this.photoPublic(by)) return; const L = out[pid] = out[pid] || []; if (!L.some(x => x.url === url)) L.push({ url: url, by: by, kind: kind, ts: ts || 0 }); };
+    a.prods.forEach(p => (p.photos || []).forEach(x => add(p.id, x.url, x.by, x.kind, x.ts)));
+    a.sachets.slice().sort((x, y) => (this.idTs(x.id) || 0) - (this.idTs(y.id) || 0)).forEach(o => { if (o.photo && !o.photoFrom) add(o.prodId, o.photo, o.owner, 'box', this.idTs(o.id)); if (o.photoThe && !o.photoTheFrom) add(o.prodId, o.photoThe, o.owner, 'the', this.idTs(o.id)); });
+    Object.keys(out).forEach(k => out[k].sort((x, y) => (x.ts || 0) - (y.ts || 0)));
+    return out; }); }
+  photoPool(pid, kind) { return ((this.photoPoolAll()[pid]) || []).filter(x => x.kind === kind); }
+  // ajoute mes photos au thé acheté (si mes photos sont publiques) — renvoie la liste prods modifiée
+  photoPublish(prods, pid, me, list) { if (!this.photoPublic(me)) return prods; return prods.map(p => { if (p.id !== pid) return p; const ph = (p.photos || []).slice(); let ch = false;
+    list.forEach(x => { if (x.url && !ph.some(y => y.url === x.url)) { ph.push({ url: x.url, by: me, kind: x.kind, ts: Date.now() }); ch = true; } }); return ch ? Object.assign({}, p, { photos: ph }) : p; }); }
+  setPhotoVis(v) { const me = this.me(); this.setPrefs({ photoVis: v }); const a = this.getAdds();
+    if (v === 'public') { let prods = a.prods; a.sachets.filter(o => o.owner === me).forEach(o => { prods = this.photoPublish(prods, o.prodId, me, [{ url: !o.photoFrom ? o.photo : '', kind: 'box' }, { url: !o.photoTheFrom ? o.photoThe : '', kind: 'the' }]); }); if (prods !== a.prods) this.setAdds(Object.assign({}, this.getAdds(), { prods: prods })); }
+    else { const prods = a.prods.map(p => (p.photos || []).some(x => x.by === me) ? Object.assign({}, p, { photos: p.photos.filter(x => x.by !== me) }) : p); this.setAdds(Object.assign({}, this.getAdds(), { prods: prods })); }
+    this.setState({ setMsg: 'Enregistré ✓' }); }
+  // « Changer de boîte » : nouvelle photo pour le même sachet, l'ancienne reste dans l'historique
+  changeBox(sid, url) { const me = this.me(); const a = this.getAdds(); const o = a.sachets.find(x => x.id === sid); if (!o || !url) return;
+    const hist = (o.boxHist || []).concat(o.photo ? [{ u: o.photo, until: mdtToday() }] : []);
+    this.setAdds(Object.assign({}, a, { prods: this.photoPublish(a.prods, o.prodId, me, [{ url: url, kind: 'box' }]), sachets: a.sachets.map(x => x.id === sid ? Object.assign({}, x, { photo: url, photoFrom: '', boxHist: hist }) : x) }));
+    this.flash('📦 Nouvelle boîte enregistrée'); }
+
   // ---------- Prononciation (prononciation.js) : syllabes « à la française » ou « à l'anglaise » selon la langue du site
   pronLang() { return window.mdtLang === 'en' ? 'en' : 'fr'; }
   pronNoTr(list) { const S = this._pronNT || (this._pronNT = new Set()); (list || []).forEach(x => { if (x) S.add(String(x).trim()); }); const cur = window.mdtNoTr || []; S.forEach(x => { if (cur.indexOf(x) < 0) cur.push(x); }); window.mdtNoTr = cur; }
@@ -8630,14 +8666,14 @@ class Component extends DCLogic {
     const owners = sacs.map(o => o.owner).filter((x, i, arr) => arr.indexOf(x) === i);
     const ls = a.logs.filter(l => ids.indexOf(l.lotId) >= 0).sort((x, y) => (String(y.date) + String(y.heure || '')).localeCompare(String(x.date) + String(x.heure || '')));
     const mineS = sacs.filter(o => o.owner === me);
-    const photo = (sacs.find(o => o.prodPhoto) || sacs.find(o => o.photo) || {});
+    const photo = (sacs.find(o => o.owner === me && o.boxPhoto) || sacs.find(o => o.boxPhoto) || sacs.find(o => o.prodPhoto) || {});
     const canEditP = !!me && (!!this.state.session || !this.state.cloud);
     const pe0 = this.state.prodEdit && this.state.prodEdit.id === pr.id ? this.state.prodEdit : null;
     const startEdit = () => this.setState({ prodEdit: { id: pr.id, nom: pr.nom || '', marque: pr.marque || '', ville: pr.ville || '', ref: pr.ref || '', variante: pr.variante || '', boutique: pr.boutique || '', commentaire: pr.commentaire || '', tags: (pr.tags || []).slice(), recoTemp: pr.recoTemp || '', recoQty: pr.recoQty || '', recoTimes: pr.recoTimes || '', rev: Date.now() }, prodNewTag: '' });
     return { wishTxt: this.isWished(pr.nom || pr.the) ? '✓ Dans mes envies' : '🎁 Ajouter à mes envies', wish: () => this.toggleWish({ name: pr.nom || pr.the, shop: pr.marque || '', city: this.prodCities(pr.id)[0] || '', price: '', note: '' }),
       cities: this.prodCities(pr.id).map(c => ({ c: c })), hasCities: this.prodCities(pr.id).length > 0, reco: this.recoTxt(pr).line, canEditP: canEditP && !pe0, editingP: !!pe0, noTagsEdit: canEditP && !pe0 && !(pr.tags || []).length, editP: startEdit,
       member: !!me && !!this.state.session || !this.state.cloud, share: () => this.shareLink('prod', pr.id, pr.nom || pr.the, this.shareProdMsg(pr)), name: pr.nom || pr.the, the: pr.the, variante: pr.variante || '', code: pr.code, marque: this.shopTxt(pr.marque, this.prodCities(pr.id).join('/')) || '—', ref: pr.ref || '', tags: pr.tags || [], comment: pr.commentaire || '',
-      photo: photo.prodPhoto || photo.photo || '',
+      photo: photo.boxPhoto || photo.prodPhoto || '',
       famName: fk ? this.families[fk].name : '—',
       openTea: () => { if (fk) { const i = this.listFor(fk).findIndex(t => this.norm(t.name) === this.norm(pr.the)); this.setState({ view: 'tea', key: fk, idx: Math.max(0, i), teaBack: 'prod' }); } },
       openFam: () => { if (fk) this.go('list', fk, 0); },
@@ -8740,7 +8776,7 @@ class Component extends DCLogic {
   sachetView(o, me) {
     const st = this.statsFor(o.id); const open = !!(this.state.openLogs || {})[o.id];
     const fk = this.famOf(o.the);
-    const photos = [o.photo, o.prodPhoto].filter(Boolean);
+    const photos = [o.boxPhoto || o.photo, o.prodPhoto].filter(Boolean);
     const rm = this.remainFor(o);
     const others = this.opts().users.filter(u => u && u !== o.owner);
     const giving = this.state.giveId === o.id;
@@ -8820,7 +8856,10 @@ class Component extends DCLogic {
     const sk = (() => { const ls = this.logsFor(o.id); const st2 = this.statsFor(o.id); const p = this.num(o.prixPaye), q = this.num(o.quantite);
       return { alpha: o.nom || o.the, price: p && q ? (o.prixMode === 'unite' ? p / q : p / q * 100) : null, last: ls.map(l => String(l.date || '') + String(l.heure || '')).sort().pop() || null, count: ls.length, note: st2.avg, added: this.addedTs(o) }; })();
     const cityOne = String(o.ville || '').trim();
-    return { showOwner: !this.isGuest(), cities: cityOne ? [{ c: cityOne }] : [], hasCities: !!cityOne, _k: sk, ...give, ...shareCtl, ...adjustCtl, ...this.expFlags('s:' + o.id), remainShort: rm ? 'reste ' + (Math.round(rm.left * 10) / 10).toString().replace('.', ',') + ' ' + rm.unit : '', hasRemain: !!rm, remainTxt: rm ? (portions.length ? o.owner + ' : ' + rm.txt.replace('Reste', 'reste') : rm.txt) : '', remainPct: rm ? rm.pct : 0, remainLow: !!rm && rm.pct <= 20, photos: photos, anyPhoto: photos.length > 0, id: o.id, code: o.code, owner: o.owner, mine: o.owner === me,
+    const boxV = { boxMine: o.owner === me && !!me, boxBtn: o.photo ? '🔄 Changer de boîte' : '📦 Photographier ma boîte', onBox: e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; this.cropAndUpload(f, 'sachet', 'box:' + o.id); },
+      boxOld: (o.boxHist || []).map(h => ({ u: h.u, t: 'jusqu’au ' + this.fmtDate(h.until) })), boxOldOn: (o.boxHist || []).length > 0,
+      boxInfo: o.boxCommon ? 'Photo commune du thé' : o.photoFrom ? 'Photo de ' + o.photoFrom : '' , boxInfoOn: !!(o.boxCommon || o.photoFrom) };
+    return { ...boxV, showOwner: !this.isGuest(), cities: cityOne ? [{ c: cityOne }] : [], hasCities: !!cityOne, _k: sk, ...give, ...shareCtl, ...adjustCtl, ...this.expFlags('s:' + o.id), remainShort: rm ? 'reste ' + (Math.round(rm.left * 10) / 10).toString().replace('.', ',') + ' ' + rm.unit : '', hasRemain: !!rm, remainTxt: rm ? (portions.length ? o.owner + ' : ' + rm.txt.replace('Reste', 'reste') : rm.txt) : '', remainPct: rm ? rm.pct : 0, remainLow: !!rm && rm.pct <= 20, photos: photos, anyPhoto: photos.length > 0, id: o.id, code: o.code, owner: o.owner, mine: o.owner === me,
       name: o.nom || o.the, the: o.the, variante: o.variante, marque: this.shopTxt(o.marque, o.ville) || '—', boutique: o.boutique || '—', prodCode: o.prodCode, tags: o.tags || [],
       achat: o.achat ? this.fmtDate(o.achat) : '—', prodDate: o.prodDate || '—', lot: o.lot || '—', format: this.formatTxt(o) || '—', prix: this.prixTxt(o) || '—', paye: (this.priceVisible(o.owner) && o.prixPaye) ? String(o.prixPaye).replace('.', ',') + ' €' : '—',
       freq: o.freq || '—', note: o.commentaire || '',
@@ -8852,7 +8891,7 @@ class Component extends DCLogic {
       openCat: () => this.openCatTea(o.the),
       nameOpen: this.stop(() => this.openProd(o.prodId)),
       taste: () => this.setState({ view: 'log', logMsg: '', lf: this.lfWithLot(Object.assign({ date: mdtToday() }, this.state.lf), o.id) }),
-      edit: () => this.setState({ view: 'add', addTab: 'lot', editId: o.id, addMsg: '', form: Object.assign({}, this.state.form, { recoTemp: o.recoTemp || '', recoQty: o.recoQty || '', recoTimes: o.recoTimes || '', prodId: o.prodId, the: o.the, variante: o.variante, nomFour: o.nom, marque: o.marque, ville: o.ville || '', ref: o.ref, boutique: o.boutique, tags: (o.tags || []).slice(), prodComment: o.prodComment, prodPhoto: o.prodPhoto, sachetPhoto: o.photo, code: o.code, achat: o.achat, prodDate: o.prodDate, lot: o.lot, prixMode: o.prixMode, prixPaye: o.prixPaye, quantite: o.quantite, freq: o.freq, commentaire: o.commentaire }) }),
+      edit: () => this.setState({ view: 'add', addTab: 'lot', editId: o.id, addMsg: '', form: Object.assign({}, this.state.form, { recoTemp: o.recoTemp || '', recoQty: o.recoQty || '', recoTimes: o.recoTimes || '', prodId: o.prodId, the: o.the, variante: o.variante, nomFour: o.nom, marque: o.marque, ville: o.ville || '', ref: o.ref, boutique: o.boutique, tags: (o.tags || []).slice(), prodComment: o.prodComment, prodPhoto: o.prodPhoto, sachetPhoto: o.photo, sachetPhotoFrom: o.photoFrom || '', prodPhotoFrom: o.photoTheFrom || '', code: o.code, achat: o.achat, prodDate: o.prodDate, lot: o.lot, prixMode: o.prixMode, prixPaye: o.prixPaye, quantite: o.quantite, freq: o.freq, commentaire: o.commentaire }) }),
       remove: () => { if (!window.confirm('Supprimer le sachet ' + o.code + ' ?')) return; const a = this.getAdds(); this.setAdds(Object.assign({}, a, { sachets: a.sachets.filter(x => x.id !== o.id), logs: a.logs.filter(x => x.lotId !== o.id) })); },
       menuRemove: () => { this.setState({ sacMenu: null }); if (!window.confirm('Supprimer le sachet ' + o.code + ' et ses dégustations ?')) return; const a = this.getAdds(); this.setAdds(Object.assign({}, a, { sachets: a.sachets.filter(x => x.id !== o.id), logs: a.logs.filter(x => x.lotId !== o.id) })); } };
   }
@@ -9439,12 +9478,13 @@ class Component extends DCLogic {
           const mineS = sacs.filter(o => o.owner === me);
           const pst = this.statsMany(sacs.map(o => o.id));
           const openP = () => this.openProd(pr.id);
-          return { openP: openP, photo: (sacs.find(o => o.prodPhoto) || {}).prodPhoto || '', label: pr.nom || pr.the, sub: pr.variante || '', marque: pr.marque || '—', tags: pr.tags || [], code: pr.code, prixTxt: this.avgPrice(sacs), prixLabel: sacs.length > 1 ? 'moyenne' : '', avg: this.avgTxt(pst), avgSub: pst.n ? '(' + pst.n + ')' : '',
+          return { openP: openP, photo: (sacs.find(o => o.boxPhoto) || {}).boxPhoto || (sacs.find(o => o.prodPhoto) || {}).prodPhoto || '', label: pr.nom || pr.the, sub: pr.variante || '', marque: pr.marque || '—', tags: pr.tags || [], code: pr.code, prixTxt: this.avgPrice(sacs), prixLabel: sacs.length > 1 ? 'moyenne' : '', avg: this.avgTxt(pst), avgSub: pst.n ? '(' + pst.n + ')' : '',
             shop: pr.boutique || '', shopOn: !!pr.boutique, note: pr.commentaire || '',
             ownersTxt: owners.length ? 'Possédé par ' + owners.join(' & ') : "Personne ne l'a pour l'instant",
             iOwn: mineS.length > 0, iDontOwn: !mineS.length, own: () => addSachet(pr),
-            sachets: mineS.map(o => { const st = this.statsFor(o.id); const rm = this.remainFor(o); return { hasRemain: !!rm, remainTxt: rm ? rm.txt : '', remainPct: rm ? rm.pct : 0, photo: o.photo || o.prodPhoto || '', code: o.code, meta: [o.achat ? 'acheté le ' + this.fmtDate(o.achat) : '', o.prodDate ? 'année de production ' + o.prodDate : '', o.lot ? 'lot ' + o.lot : '', this.formatTxt(o), this.prixTxt(o)].filter(Boolean).join(' · '), note: o.commentaire || '', avg: st.avg != null ? st.avg.toFixed(1).replace('.', ',') + '/20' : '', taste: () => taste(o.id),
-              edit: () => this.setState({ view: 'add', addTab: 'lot', editId: o.id, addMsg: '', form: Object.assign({}, this.state.form, fill(pr), { sachetPhoto: o.photo, prodPhoto: o.prodPhoto, code: o.code, achat: o.achat, prodDate: o.prodDate, lot: o.lot, prixMode: o.prixMode, prixPaye: o.prixPaye, quantite: o.quantite, freq: o.freq, commentaire: o.commentaire }) }) }; }) };
+            sachets: mineS.map(o => { const st = this.statsFor(o.id); const rm = this.remainFor(o); return { hasRemain: !!rm, remainTxt: rm ? rm.txt : '', remainPct: rm ? rm.pct : 0, photo: o.boxPhoto || o.prodPhoto || '', boxBtn: o.boxPhoto ? '🔄 Changer de boîte' : '📦 Photographier la boîte', onBox: e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; this.cropAndUpload(f, 'sachet', 'box:' + o.id); },
+              boxOld: (o.boxHist || []).map(h => ({ u: h.u, t: 'jusqu’au ' + this.fmtDate(h.until) })), boxOldOn: (o.boxHist || []).length > 0, boxCommon: o.boxCommon, code: o.code, meta: [o.achat ? 'acheté le ' + this.fmtDate(o.achat) : '', o.prodDate ? 'année de production ' + o.prodDate : '', o.lot ? 'lot ' + o.lot : '', this.formatTxt(o), this.prixTxt(o)].filter(Boolean).join(' · '), note: o.commentaire || '', avg: st.avg != null ? st.avg.toFixed(1).replace('.', ',') + '/20' : '', taste: () => taste(o.id),
+              edit: () => this.setState({ view: 'add', addTab: 'lot', editId: o.id, addMsg: '', form: Object.assign({}, this.state.form, fill(pr), { sachetPhoto: o.photo, prodPhoto: o.prodPhoto, sachetPhotoFrom: o.photoFrom || '', prodPhotoFrom: o.photoTheFrom || '', code: o.code, achat: o.achat, prodDate: o.prodDate, lot: o.lot, prixMode: o.prixMode, prixPaye: o.prixPaye, quantite: o.quantite, freq: o.freq, commentaire: o.commentaire }) }) }; }) };
         };
         const mine = prods.filter(pr => coll.some(o => o.prodId === pr.id && o.owner === me)), others = prods.filter(pr => mine.indexOf(pr) < 0);
         return {
@@ -9896,9 +9936,14 @@ class Component extends DCLogic {
         const vs = key ? d[key].map(x => x.name) : [];
         return { variantOptions: vs, noVariants: !vs.length, variantPh: !nm ? "Choisissez d'abord la famille" : (vs.length ? '— Aucune —' : 'Pas de variante pour ce thé') };
       })(),
-      onProdPhoto: e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; this.cropAndUpload(f, 'the', 'prodPhoto'); },
+      onProdPhoto: e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; this.setState(s0 => ({ form: Object.assign({}, s0.form, { prodPhotoFrom: '' }) })); this.cropAndUpload(f, 'the', 'prodPhoto'); },
+      ...(() => { // photos publiques du thé acheté choisi : on peut en reprendre une au lieu de photographier
+        const fm = this.state.form || {}; const pid = fm.prodId; const me0 = this.me();
+        const mk = (kind, field) => (pid ? this.photoPool(pid, kind) : []).map(x => ({ url: x.url, by: x.by === me0 ? 'moi' : x.by, on: fm[field] === x.url, bd: fm[field] === x.url ? '3px solid var(--color-accent)' : '3px solid transparent', pick: () => this.setState(s0 => ({ form: Object.assign({}, s0.form, { [field]: x.url, [field + 'From']: x.by }) })) }));
+        const B = mk('box', 'sachetPhoto'), T = mk('the', 'prodPhoto');
+        return { poolBox: B, poolBoxOn: B.length > 0, poolThe: T, poolTheOn: T.length > 0 }; })(),
       cropProdPhoto: () => this.cropAndUpload((this.state.form || {}).prodPhoto, 'the', 'prodPhoto'), cropSachetPhoto: () => this.cropAndUpload((this.state.form || {}).sachetPhoto, 'sachet', 'sachetPhoto'),
-      onSachetPhoto: e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; this.cropAndUpload(f, 'sachet', 'sachetPhoto'); },
+      onSachetPhoto: e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; this.setState(s0 => ({ form: Object.assign({}, s0.form, { sachetPhotoFrom: '' }) })); this.cropAndUpload(f, 'sachet', 'sachetPhoto'); },
       onProdPhotoClear: () => this.setState(s => ({ form: Object.assign({}, s.form, { prodPhoto: '' }) })),
       onSachetPhotoClear: () => this.setState(s => ({ form: Object.assign({}, s.form, { sachetPhoto: '' }) })),
       prodPhotoBtn: (this.state.form || {}).prodPhoto ? 'Changer la photo' : 'Ajouter une photo',
@@ -9947,7 +9992,7 @@ class Component extends DCLogic {
           const sacs = list.filter(o => o.prodId === pid); const o = sacs[0]; const fk = this.famOf(o.the);
           const allSacs = coll.filter(x => x.prodId === pid);
           const st = this.statsMany(allSacs.map(x => x.id)); const open = !!(this.state.openProds || {})[pid];
-          const ph = (allSacs.find(x => x.prodPhoto) || {}).prodPhoto || '';
+          const ph = (sacs.find(x => x.boxPhoto) || allSacs.find(x => x.boxPhoto) || {}).boxPhoto || (allSacs.find(x => x.prodPhoto) || {}).prodPhoto || '';
           return { ...this.expFlags('p:' + pid), photo: ph, noPhoto: !ph, name: o.nom || o.the, the: o.the + (o.variante ? ' · ' + o.variante : ''), code: o.prodCode, color: fk ? this.families[fk].color : 'var(--color-neutral-300)',
             marque: this.shopTxt(o.marque, this.prodCities(pid).join('/')) || '—', boutique: o.boutique || '—', tags: o.tags || [], prix: this.avgPrice(allSacs) || '—',
             avg: this.avgTxt(st) || '—', avgColor: st.avg != null ? this.noteColors(String(Math.round(st.avg * 10) / 10)).noteBg : 'inherit', avgSub: st.n ? 'moyenne sur ' + st.n + (st.n > 1 ? ' dégustations' : ' dégustation') : 'pas encore dégusté',
@@ -10023,16 +10068,17 @@ class Component extends DCLogic {
         const q = this.norm(this.state.lotQ || '').split(/\s+/).filter(Boolean);
         const famN = o => { const k = this.famOf(o.the); return k ? this.families[k].name : ''; };
         const hay = o => this.norm([o.nom, o.the, o.variante, o.marque, o.code, famN(o), this.teaAliases([o.nom, o.the, o.variante].join(' '))].join(' '));
+        const lastT = {}; this.getAdds().logs.forEach(l => { const t = this.logTs(l) || 0; if (t > (lastT[l.lotId] || 0)) lastT[l.lotId] = t; });
         const list = pool.filter(o => o.owner === who).map(o => ({ o: o, empty: this.emptyFor(o, me) }))
           .filter(x => !q.length || q.every(w => hay(x.o).indexOf(w) >= 0))
-          .sort((x, y) => (x.empty - y.empty) || String(x.o.nom || x.o.the).localeCompare(String(y.o.nom || y.o.the), 'fr', { sensitivity: 'base' }));
+          .sort((x, y) => (x.empty - y.empty) || (q.length ? 0 : (lastT[y.o.id] || 0) - (lastT[x.o.id] || 0)) || String(x.o.nom || x.o.the).localeCompare(String(y.o.nom || y.o.the), 'fr', { sensitivity: 'base' }));
         const desc = o => [[o.the, o.variante].filter(Boolean).join(' · '), o.marque, o.code].filter(Boolean).join(' — ');
         const r = curO ? this.remainFor(curO) : null;
         const pick = o => this.setState(st => ({ lotQ: '', lfPicking: false, lf: this.lfWithLot(st.lf || {}, o.id) }));
         return { lfOwners: owners.length > 1 ? owners.map(u => ({ label: u === me ? 'Moi' : u, on: u === who, bg: u === who ? 'var(--color-text)' : 'var(--color-bg)', fg: u === who ? 'var(--color-bg)' : 'var(--color-text)', go: () => this.setState({ lfOwner: u, lotQ: '' }) })) : [],
           lfOwnersOn: owners.length > 1 && picking, lfPicking: picking, lfPicked: !picking,
           lfTeaPh: who === me ? '🔎 Tape le nom de ton thé : kuki, phoenix, sencha…' : '🔎 Tape le nom du thé de ' + who + '…',
-          lfSugg: list.slice(0, q.length ? 12 : 8).map(x => ({ name: (x.o.nom || x.o.the) + (x.empty ? ' (vide)' : ''), sub: desc(x.o), on: x.o.id === cur, pick: () => pick(x.o) })),
+          lfSugg: list.slice(0, q.length ? 12 : 8).map(x => { const fk0 = this.famOf(x.o.the); const ph = x.o.boxPhoto || x.o.prodPhoto || ''; return { name: (x.o.nom || x.o.the) + (x.empty ? ' (vide)' : ''), sub: desc(x.o), on: x.o.id === cur, pick: () => pick(x.o), ph: ph, hasPh: !!ph, noPh: !ph, col: fk0 ? this.families[fk0].color : 'var(--color-neutral-300)', ini: String(x.o.nom || x.o.the || '?').charAt(0).toUpperCase() }; }),
           lfSuggMore: list.length > (q.length ? 12 : 8) ? '… et ' + (list.length - (q.length ? 12 : 8)) + ' autre(s) : précise ta recherche.' : '',
           lfSuggNone: !list.length ? (q.length ? 'Aucun thé de ' + (who === me ? 'ta collection' : who) + ' ne correspond à « ' + (this.state.lotQ || '') + ' ».' : (who === me ? 'Tu n’as pas encore de sachet : ajoute-le avec « J’ai un nouveau thé ».' : who + ' n’a pas de sachet visible.')) : '',
           lfCurName: curO ? (curO.nom || curO.the) : '', lfCurSub: curO ? [desc(curO), curO.owner !== me ? 'sachet de ' + curO.owner : 'mon sachet', r ? r.txt : ''].filter(Boolean).join(' · ') : '',
@@ -10226,8 +10272,9 @@ class Component extends DCLogic {
         const rnd = () => String(Math.floor(1000 + Math.random() * 9000));
         let code = old && old.prodId === prodId && old.code ? old.code : pr.code + '-' + ini + n + '-' + rnd();
         while (a.sachets.some(x => x.code === code && (!old || x.id !== old.id))) code = pr.code + '-' + ini + n + '-' + rnd();
-        const sac = { prodId: prodId, owner: me, code: code, achat: fm.achat || '', prodDate: fm.prodDate || '', lot: fm.lot || '', prixMode: fm.prixMode || 'poids', prixPaye: fm.prixPaye || '', quantite: fm.quantite || '', freq: fm.freq || '', commentaire: fm.commentaire || '', photo: fm.sachetPhoto || '', photoThe: fm.prodPhoto || '', ville: this.cityFmt(fm.ville) };
-        const clear = { prodPhoto: '', sachetPhoto: '', recoTemp: '', recoQty: '', recoTimes: '', prodId: '', the: '', variante: '', nomFour: '', marque: '', ville: '', ref: '', boutique: '', tags: [], prodComment: '', code: '', achat: '', prodDate: '', lot: '', prixMode: 'poids', prixPaye: '', quantite: '', freq: '', commentaire: '', sachetPhoto: '', prodPhoto: '' };
+        const sac = { prodId: prodId, owner: me, code: code, achat: fm.achat || '', prodDate: fm.prodDate || '', lot: fm.lot || '', prixMode: fm.prixMode || 'poids', prixPaye: fm.prixPaye || '', quantite: fm.quantite || '', freq: fm.freq || '', commentaire: fm.commentaire || '', photo: fm.sachetPhoto || '', photoThe: fm.prodPhoto || '', photoFrom: fm.sachetPhoto && fm.sachetPhotoFrom && fm.sachetPhotoFrom !== me ? fm.sachetPhotoFrom : '', photoTheFrom: fm.prodPhoto && fm.prodPhotoFrom && fm.prodPhotoFrom !== me ? fm.prodPhotoFrom : '', ville: this.cityFmt(fm.ville) };
+        prods = this.photoPublish(prods, prodId, me, [{ url: sac.photoFrom ? '' : sac.photo, kind: 'box' }, { url: sac.photoTheFrom ? '' : sac.photoThe, kind: 'the' }]);
+        const clear = { prodPhoto: '', sachetPhoto: '', sachetPhotoFrom: '', prodPhotoFrom: '', recoTemp: '', recoQty: '', recoTimes: '', prodId: '', the: '', variante: '', nomFour: '', marque: '', ville: '', ref: '', boutique: '', tags: [], prodComment: '', code: '', achat: '', prodDate: '', lot: '', prixMode: 'poids', prixPaye: '', quantite: '', freq: '', commentaire: '', sachetPhoto: '', prodPhoto: '' };
         if (this.state.editId) {
           this.setAdds(Object.assign({}, a, { prods: prods, sachets: a.sachets.map(x => x.id === this.state.editId ? Object.assign({}, x, sac, { owner: x.owner }) : x) }));
           this.setState(s => ({ view: 'mine', editId: null, form: Object.assign({}, s.form, clear) }));
