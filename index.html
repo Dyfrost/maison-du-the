@@ -2657,6 +2657,15 @@ window.mdtCsvX = (function () {
             <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;"><button class="btn btn-primary" onClick="{{ mgRun }}" style="white-space: nowrap;">🔀 Fusionner</button><sc-if value="{{ mgMsg }}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size: 15px;">{{ mgMsg }}</span></sc-if></div>
           </section>
           <section style="background: var(--color-surface); border-radius: 34px; padding: 28px; display: flex; flex-direction: column; gap: 14px;">
+            <div style="display: flex; flex-direction: column; gap: 4px;"><h2 style="font-size: 26px; margin: 0;">Rattacher un thé comme variante</h2><p style="margin: 0; font-size: 14px; opacity: .7;">Quand un thé de l’encyclopédie est en fait un sous-type d’un autre (Da Hong Pao, Rou Gui, Shui Xian → variantes de Wuyi Yan Cha). Ses thés du commerce gardent leur nom en variante, ses propres variantes suivent, puis il disparaît de la liste des thés.</p></div>
+            <label style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .6;">Thé qui devient une variante</span>
+              <sc-raw-select class="input" value="{{ mvSrc }}" data-val="{{ mvSrc }}" onChange="{{ setMvSrc }}" style="width: 100%; box-sizing: border-box;"><option value="">Choisir le sous-type…</option><sc-for list="{{ mgTeas }}" as="mt" hint-placeholder-count="3"><option value="{{ mt.key }}" label="{{ mt.label }}">{{ mt.label }}</option></sc-for></sc-raw-select></label>
+            <label style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .6;">Variante du thé de base</span>
+              <sc-raw-select class="input" value="{{ mvTgt }}" data-val="{{ mvTgt }}" onChange="{{ setMvTgt }}" style="width: 100%; box-sizing: border-box;"><option value="">Choisir le thé de base…</option><sc-for list="{{ mgTeas }}" as="mt" hint-placeholder-count="3"><option value="{{ mt.key }}" label="{{ mt.label }}">{{ mt.label }}</option></sc-for></sc-raw-select></label>
+            <sc-if value="{{ mvPreview }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 15px; background: var(--color-bg); border-radius: 18px; padding: 12px 16px;">{{ mvPreview }}</p></sc-if>
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;"><button class="btn btn-primary" onClick="{{ mvRun }}" style="white-space: nowrap;">🌿 Rattacher comme variante</button><sc-if value="{{ mvMsg }}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size: 15px;">{{ mvMsg }}</span></sc-if></div>
+          </section>
+          <section style="background: var(--color-surface); border-radius: 34px; padding: 28px; display: flex; flex-direction: column; gap: 14px;">
             <div style="display: flex; flex-direction: column; gap: 4px;"><h2 style="font-size: 26px; margin: 0;">Fusionner des thés du commerce</h2><p style="margin: 0; font-size: 14px; opacity: .7;">Quand le même thé acheté a été saisi deux fois (« Palace Pu er » et « Palace Pu er Tea »). Ses sachets et leurs dégustations passent sur celui que vous gardez.</p></div>
             <div style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .6;">Doublons probables</span>
               <sc-if value="{{ mpHasSugg }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 6px; flex-wrap: wrap;"><sc-for list="{{ mpSugg }}" as="ms" hint-placeholder-count="2"><button onClick="{{ ms.pick }}" style="cursor: pointer; border: none; background: var(--color-bg); border-radius: 999px; padding: 7px 14px; font-family: var(--font-body); font-size: 14px; color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-divider);">🔀 {{ ms.txt }}</button></sc-for></div></sc-if>
@@ -4822,7 +4831,7 @@ class Component extends DCLogic {
   setFriends(list) { this.setOpt('friends', list); }
 
   mergeVals() {
-    if (this.state.addTab !== 'mrg') return { mgTeas: [], mpProds: [], mpSugg: [], msSacs: [], msSugg: [] };
+    if (this.state.addTab !== 'mrg') return { mgTeas: [], mpProds: [], mpSugg: [], msSacs: [], msSugg: [], mvPreview: '', mvMsg: '' };
     const all = [];
     Object.keys(this.families).forEach(k => this.listFor(k, true).forEach(t => all.push({ fam: k, name: t.name, orig: t.orig || t.name, key: k + '|' + (t.orig || t.name) })));
     const a = this.getAdds();
@@ -4847,6 +4856,28 @@ class Component extends DCLogic {
           teas: isAdded ? b.teas.filter(t => !(this.norm(t.nom) === this.norm(src.orig) && t.famille === src.fam)) : b.teas
         }));
         this.setState({ mgSrc: '', mgTgt: '', mgMsg: '« ' + src.name + ' » fusionné dans « ' + tgt.name + ' » (' + n + ' thé(s) du commerce déplacés).' });
+      },
+      // Rattacher un thé comme variante d'un autre (ex. Da Hong Pao, Rou Gui, Shui Xian → variantes de Wuyi Yan Cha)
+      mvSrc: this.state.mvSrc || '', mvTgt: this.state.mvTgt || '', setMvSrc: e => this.setState({ mvSrc: e.target.value, mvMsg: '' }), setMvTgt: e => this.setState({ mvTgt: e.target.value, mvMsg: '' }), mvMsg: this.state.mvMsg || '',
+      mvPreview: (() => { const vs = all.find(x => x.key === this.state.mvSrc), vt = all.find(x => x.key === this.state.mvTgt); if (!vs || !vt) return ''; if (vs.key === vt.key) return 'Choisissez deux thés différents.';
+        return '« ' + vs.name + ' » devient une variante de « ' + vt.name + ' » : ses ' + cnt(vs.name) + ' thé(s) du commerce passent sur « ' + vt.name + ' » avec la variante « ' + vs.name + ' »' + ((dAll[vs.name] || []).length ? ', et ses ' + (dAll[vs.name] || []).length + ' variante(s) deviennent « ' + vs.name + ' … »' : '') + '. Il disparaît ensuite de la liste des thés.'; })(),
+      mvRun: () => {
+        const vs = all.find(x => x.key === this.state.mvSrc), vt = all.find(x => x.key === this.state.mvTgt);
+        if (!vs || !vt || vs.key === vt.key) { this.setState({ mvMsg: 'Choisissez le thé à rattacher et le thé de base.' }); return; }
+        if (!window.confirm('Rattacher « ' + vs.name + ' » comme variante de « ' + vt.name + ' » ?')) return;
+        const n = cnt(vs.name); const isAdded = a.teas.some(t => this.norm(t.nom) === this.norm(vs.orig) && t.famille === vs.fam);
+        const T = this.listFor(vs.fam, true).find(t => this.norm(t.name) === this.norm(vs.name)) || {};
+        const sub = v => { const x = String(v || '').trim(); return !x ? vs.name : this.norm(x).indexOf(this.norm(vs.name)) === 0 ? x : vs.name + ' ' + x; };
+        const have = new Set((dAll[vt.name] || []).map(d => this.norm(d.name)));
+        const newDecl = [];
+        if (!have.has(this.norm(vs.name))) newDecl.push({ the: vt.orig, nom: vs.name, traduction: T.fr && String(T.fr).indexOf('⏳') < 0 ? T.fr : '', profil: T.gout || '', description: T.lore || '' });
+        (dAll[vs.name] || []).forEach(d => { const nm = sub(d.name); if (!have.has(this.norm(nm))) newDecl.push({ the: vt.orig, nom: nm, traduction: d.fr || '', profil: d.profil || '', description: d.desc || '' }); });
+        this.setCatOv('tea', vs.orig, { hidden: true }, b => ({
+          prods: b.prods.map(p => this.norm(p.the) === this.norm(vs.name) || this.norm(p.the) === this.norm(vs.orig) ? Object.assign({}, p, { the: vt.name, variante: sub(p.variante) }) : p),
+          decl: (b.decl || []).filter(d => !(this.norm(d.the) === this.norm(vs.name) || this.norm(d.the) === this.norm(vs.orig))).concat(newDecl),
+          teas: isAdded ? b.teas.filter(t => !(this.norm(t.nom) === this.norm(vs.orig) && t.famille === vs.fam)) : b.teas
+        }));
+        this.setState({ mvSrc: '', mvTgt: '', mvMsg: '« ' + vs.name + ' » est maintenant une variante de « ' + vt.name + ' » (' + n + ' thé(s) du commerce déplacés).' });
       }, ...this.mergeProdVals(), ...this.mergeSacVals() };
   }
 
