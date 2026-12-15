@@ -9045,6 +9045,8 @@ class Component extends DCLogic {
     const techs = this.opts().techs || []; const out = [];
     const add = n => { if (n && out.indexOf(n) < 0) out.push(n); };
     String(str || '').split(/[+,]/).map(x => x.trim()).filter(x => x && !/^[x\/-]$/i.test(x)).forEach(raw => {
+      // R (réglage), L (loupé) ou l'ancien F (foiré) : repères de note recopiés par erreur dans la technique, pas des rituels
+      if (/^[RFL]{1,3}$/i.test(raw) && !/^(RC|RV)$/i.test(raw)) return;
       let t = raw; if (t !== '*' && /\*$/.test(t)) { add('Préchauffage'); t = t.replace(/\*+$/, '').trim(); }
       if (!t) return;
       const m = /^(.*?)\s*(\d+)\s*(s|sec)?$/i.exec(t); const base = (m && m[1] ? m[1] : t).trim(); const sec = m && m[1] ? m[2] : '';
@@ -10022,7 +10024,7 @@ class Component extends DCLogic {
       setTechExtra: e => { const val = String(e.target.value || ''); this.setState(s0 => { const known = this.opts().techs.map(t => String(t.code).toUpperCase()); const sel = String((s0.lf || {}).technique || '').split('+').map(x => x.trim()).filter(x => x && known.indexOf(x.toUpperCase()) >= 0); const extra = val.split('+').map(x => x.trim()).filter(Boolean); return { lf: Object.assign({}, s0.lf, { technique: sel.concat(extra).join('+') }) }; }); },
       techChips: (() => { const parts = String((this.state.lf || {}).technique || '').split('+').map(x => x.trim()).filter(Boolean); return this.opts().techs.filter(t => t.code).map(t => { const on = parts.some(x => x.toUpperCase() === String(t.code).toUpperCase()); return { code: t.code, label: t.label, name: t.code === '*' ? 'Préchauffage' : (t.label || t.code), on: on, bg: on ? 'var(--color-accent-100)' : 'var(--color-bg)', border: on ? 'var(--color-accent-700)' : 'transparent', check: on ? '✓ ' : '',
         add: () => this.setState(s0 => { const cur = String((s0.lf || {}).technique || '').split('+').map(x => x.trim()).filter(Boolean); const i = cur.findIndex(x => x.toUpperCase() === String(t.code).toUpperCase()); if (i >= 0) cur.splice(i, 1); else cur.push(t.code); return { lf: Object.assign({}, s0.lf, { technique: cur.join('+') }) }; }) }; }); })(),
-      logNoteHint: (() => { const raw = String((this.state.lf || {}).note || ''); const n = this.num(raw.replace(/^[A-Za-z]+/, '').replace(/[A-Za-z]+$/, '')); const tag = /f/i.test(raw) ? ' · foiré' : /r/i.test(raw) ? ' · réglage' : ''; if (n == null) return '0–4 peut être jeté · 5–10 un défaut · 11–14 correct · 15–18 vraiment bon · 19–20 exceptionnel · F foiré · R réglage'; return (n <= 4 ? 'Peut être jeté' : n <= 10 ? 'Il a un défaut' : n <= 14 ? 'Correct, sans plus' : n <= 18 ? 'Vraiment bon' : 'Exceptionnel') + tag; })(),
+      logNoteHint: (() => { const raw = String((this.state.lf || {}).note || ''); const n = this.num(raw.replace(/^[A-Za-z]+/, '').replace(/[A-Za-z]+$/, '')); const tag = /f/i.test(raw) ? ' · foiré' : /r/i.test(raw) ? ' · réglage' : ''; if (n == null) return '0–4 peut être jeté · 5–10 un défaut · 11–14 correct · 15–18 vraiment bon · 19–20 exceptionnel · L loupé · R réglage'; return (n <= 4 ? 'Peut être jeté' : n <= 10 ? 'Il a un défaut' : n <= 14 ? 'Correct, sans plus' : n <= 18 ? 'Vraiment bon' : 'Exceptionnel') + tag; })(),
       logMsg: this.state.logMsg || '',
       saveLog: () => {
         const l = Object.assign({}, this.state.lf || {}); delete l.prefilled;
